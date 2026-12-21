@@ -1,0 +1,85 @@
+# Debug Toolpack 12.2.0 | Quick Marks | Stellaris 4.6.x
+namespace = dtpq
+country_event = {
+    id = dtpq.1
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { dtp_q_access = yes }
+    immediate = {
+		dtp_fix128_marks = yes
+		dxxohrp = yes
+        dxgtkrc = yes
+        # Hide the shared red objects once, only on an explicit organizer click.
+        if = {
+            limit = { check_variable = { which = dtp_q_cmd value = 60 } }
+            # 12.8.0: red map marks stay visible (12.7 hid them for the whole game here)
+            remove_country_flag = dtp_q_open
+            set_variable = { which = dtp_q_cmd value = 1 }
+        }
+		if = {
+		    limit = {
+		        check_variable = { which = dtp_q_cmd value = 1 }
+		        has_country_flag = dtp_q_open
+		        NOT = { has_country_flag = dtp_open }
+		    }
+		    remove_country_flag = dtp_q_open
+		}
+		else_if = {
+		    limit = { check_variable = { which = dtp_q_cmd value = 2 } }
+		    remove_country_flag = dtp_q_open
+		}
+		else_if = {
+		    limit = { check_variable = { which = dtp_q_cmd value = 3 } has_country_flag = dtp_q_open }
+		    remove_country_flag = dtp_q_open
+		    set_country_flag = dtp_open
+		    set_variable = { which = dtp_tab value = 1 }
+		    set_variable = { which = dtp_spage value = 0 }
+		    if = {
+                limit = {
+                    OR = {
+                        has_global_flag = dtp_q_dirty
+                        NOT = { has_global_flag = dtp_q_slots_ready }
+                        NOT = { has_country_flag = dtp_u_counted }
+                        AND = { check_variable = { which = dtp_mcount value = 0 } exists = event_target:dtp_ml_1 }
+                        AND = {
+                            check_variable = { which = dtp_mcount value > 0 }
+                            OR = {
+                                NOT = { exists = event_target:dtp_ml_1 }
+                                AND = { NOT = { has_country_flag = dtp_poi_off } NOT = { has_event_chain = dtp_marks_chain } }
+                            }
+                        }
+                    }
+                }
+                dtp_q_sync = yes
+            }
+		    dtp_vsync = yes
+		}
+		else_if = {
+		    limit = {
+		        OR = {
+		            check_variable = { which = dtp_q_cmd value = 1 }
+		            check_variable = { which = dtp_q_cmd value = 4 }
+		            check_variable = { which = dtp_q_cmd value = 6 }
+		        }
+		    }
+		    dtp_q_load_player = yes
+            dtp_q_begin = yes
+		}
+		else_if = {
+		    limit = { has_country_flag = dtp_q_open NOT = { has_country_flag = dtp_open } }
+		    if = {
+		        limit = {
+		            OR = {
+		                AND = { check_variable = { which = dtp_q_cmd value >= 20 } check_variable = { which = dtp_q_cmd value <= 29 } }
+		                AND = { check_variable = { which = dtp_q_cmd value >= 40 } check_variable = { which = dtp_q_cmd value <= 42 } }
+		            }
+		        }
+		        dtp_q_load_player = yes
+                dtp_q_edit = yes
+		    }
+		    else = { dtp_q_load_player = yes dtp_q_seek = yes }
+		}
+		if = { limit = { exists = event_target:dtp_q_empire } clear_global_event_target = dtp_q_empire }
+		set_variable = { which = dtp_q_cmd value = 0 }
+    }
+}

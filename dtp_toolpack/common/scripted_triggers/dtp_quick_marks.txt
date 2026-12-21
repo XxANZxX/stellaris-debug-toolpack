@@ -1,0 +1,305 @@
+# Debug Toolpack 12.2.0 | Quick Marks | Stellaris 4.6.x
+dtp_q_access = {
+	optimize_memory
+	is_ai = no
+	OR = { has_country_flag = dtp_host has_country_flag = dtp_perm_planet }
+	NOT = { has_country_flag = dtp_ed_open }
+	NOT = { has_country_flag = dtp_pe_open }
+}
+
+dtp_q_visible = {
+	optimize_memory
+	from = {
+	    has_country_flag = dtp_q_open
+	    NOT = { has_country_flag = dtp_open }
+	    dtp_q_access = yes
+	}
+}
+
+dtp_q_row = {
+	optimize_memory
+	from = {
+	    has_country_flag = dtp_q_open
+	    check_variable = { which = dtp_pidx value = $P$ }
+	    NOT = { has_country_flag = dtp_open }
+	    dtp_q_access = yes
+	}
+	exists = event_target:dtp_q_$P$_$R$
+}
+
+dtp_q_ctx = {
+	optimize_memory
+	OR = {
+	    is_scope_type = planet
+	    is_scope_type = starbase
+	    is_scope_type = ship
+	    is_scope_type = fleet
+	}
+	exists = solar_system
+	from = { dtp_q_access = yes }
+}
+
+dtp_q_match = {
+	optimize_memory
+	OR = {
+	    root = { check_variable = { which = dtp_q_filter value = 5 } }
+	    AND = {
+	        root = { check_variable = { which = dtp_q_filter value = 2 } }
+	        exists = owner
+	        owner = { is_same_value = root }
+	    }
+	    AND = {
+	        root = { check_variable = { which = dtp_q_filter value = 3 } }
+	        exists = owner
+	        exists = event_target:dtp_q_empire
+	        owner = { is_same_value = event_target:dtp_q_empire }
+	    }
+	    AND = {
+	        root = { check_variable = { which = dtp_q_filter value = 4 } }
+	        NOT = { exists = owner }
+	    }
+	    AND = {
+	        root = { check_variable = { which = dtp_q_filter value = 6 } }
+	        has_star_flag = dtp_marked
+	    }
+	}
+}
+
+dtp_q_hint_0 = {
+	optimize_memory
+	dtp_q_visible = yes
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_0 is_same_value = event_target:dtp_q_1_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_0 is_same_value = event_target:dtp_q_2_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_0 is_same_value = event_target:dtp_q_3_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_0 is_same_value = event_target:dtp_q_4_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_0 is_same_value = event_target:dtp_q_5_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_0 is_same_value = event_target:dtp_q_6_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_0 is_same_value = event_target:dtp_q_7_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_0 is_same_value = event_target:dtp_q_8_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_0 is_same_value = event_target:dtp_q_9_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_0 is_same_value = event_target:dtp_q_10_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_0 is_same_value = event_target:dtp_q_11_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_0 is_same_value = event_target:dtp_q_12_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_0 is_same_value = event_target:dtp_q_13_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_0 is_same_value = event_target:dtp_q_14_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_0 is_same_value = event_target:dtp_q_15_0 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_0 is_same_value = event_target:dtp_q_16_0 }
+	}
+}
+
+dtp_q_hint_1 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_1 is_same_value = event_target:dtp_q_1_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_1 is_same_value = event_target:dtp_q_2_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_1 is_same_value = event_target:dtp_q_3_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_1 is_same_value = event_target:dtp_q_4_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_1 is_same_value = event_target:dtp_q_5_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_1 is_same_value = event_target:dtp_q_6_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_1 is_same_value = event_target:dtp_q_7_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_1 is_same_value = event_target:dtp_q_8_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_1 is_same_value = event_target:dtp_q_9_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_1 is_same_value = event_target:dtp_q_10_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_1 is_same_value = event_target:dtp_q_11_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_1 is_same_value = event_target:dtp_q_12_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_1 is_same_value = event_target:dtp_q_13_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_1 is_same_value = event_target:dtp_q_14_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_1 is_same_value = event_target:dtp_q_15_1 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_1 is_same_value = event_target:dtp_q_16_1 }
+	}
+}
+
+dtp_q_hint_2 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_2 is_same_value = event_target:dtp_q_1_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_2 is_same_value = event_target:dtp_q_2_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_2 is_same_value = event_target:dtp_q_3_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_2 is_same_value = event_target:dtp_q_4_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_2 is_same_value = event_target:dtp_q_5_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_2 is_same_value = event_target:dtp_q_6_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_2 is_same_value = event_target:dtp_q_7_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_2 is_same_value = event_target:dtp_q_8_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_2 is_same_value = event_target:dtp_q_9_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_2 is_same_value = event_target:dtp_q_10_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_2 is_same_value = event_target:dtp_q_11_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_2 is_same_value = event_target:dtp_q_12_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_2 is_same_value = event_target:dtp_q_13_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_2 is_same_value = event_target:dtp_q_14_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_2 is_same_value = event_target:dtp_q_15_2 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_2 is_same_value = event_target:dtp_q_16_2 }
+	}
+}
+
+dtp_q_hint_3 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_3 is_same_value = event_target:dtp_q_1_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_3 is_same_value = event_target:dtp_q_2_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_3 is_same_value = event_target:dtp_q_3_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_3 is_same_value = event_target:dtp_q_4_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_3 is_same_value = event_target:dtp_q_5_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_3 is_same_value = event_target:dtp_q_6_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_3 is_same_value = event_target:dtp_q_7_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_3 is_same_value = event_target:dtp_q_8_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_3 is_same_value = event_target:dtp_q_9_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_3 is_same_value = event_target:dtp_q_10_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_3 is_same_value = event_target:dtp_q_11_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_3 is_same_value = event_target:dtp_q_12_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_3 is_same_value = event_target:dtp_q_13_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_3 is_same_value = event_target:dtp_q_14_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_3 is_same_value = event_target:dtp_q_15_3 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_3 is_same_value = event_target:dtp_q_16_3 }
+	}
+}
+
+dtp_q_hint_4 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_4 is_same_value = event_target:dtp_q_1_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_4 is_same_value = event_target:dtp_q_2_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_4 is_same_value = event_target:dtp_q_3_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_4 is_same_value = event_target:dtp_q_4_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_4 is_same_value = event_target:dtp_q_5_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_4 is_same_value = event_target:dtp_q_6_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_4 is_same_value = event_target:dtp_q_7_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_4 is_same_value = event_target:dtp_q_8_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_4 is_same_value = event_target:dtp_q_9_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_4 is_same_value = event_target:dtp_q_10_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_4 is_same_value = event_target:dtp_q_11_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_4 is_same_value = event_target:dtp_q_12_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_4 is_same_value = event_target:dtp_q_13_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_4 is_same_value = event_target:dtp_q_14_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_4 is_same_value = event_target:dtp_q_15_4 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_4 is_same_value = event_target:dtp_q_16_4 }
+	}
+}
+
+dtp_q_hint_5 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_5 is_same_value = event_target:dtp_q_1_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_5 is_same_value = event_target:dtp_q_2_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_5 is_same_value = event_target:dtp_q_3_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_5 is_same_value = event_target:dtp_q_4_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_5 is_same_value = event_target:dtp_q_5_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_5 is_same_value = event_target:dtp_q_6_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_5 is_same_value = event_target:dtp_q_7_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_5 is_same_value = event_target:dtp_q_8_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_5 is_same_value = event_target:dtp_q_9_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_5 is_same_value = event_target:dtp_q_10_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_5 is_same_value = event_target:dtp_q_11_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_5 is_same_value = event_target:dtp_q_12_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_5 is_same_value = event_target:dtp_q_13_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_5 is_same_value = event_target:dtp_q_14_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_5 is_same_value = event_target:dtp_q_15_5 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_5 is_same_value = event_target:dtp_q_16_5 }
+	}
+}
+
+dtp_q_hint_6 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_6 is_same_value = event_target:dtp_q_1_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_6 is_same_value = event_target:dtp_q_2_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_6 is_same_value = event_target:dtp_q_3_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_6 is_same_value = event_target:dtp_q_4_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_6 is_same_value = event_target:dtp_q_5_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_6 is_same_value = event_target:dtp_q_6_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_6 is_same_value = event_target:dtp_q_7_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_6 is_same_value = event_target:dtp_q_8_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_6 is_same_value = event_target:dtp_q_9_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_6 is_same_value = event_target:dtp_q_10_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_6 is_same_value = event_target:dtp_q_11_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_6 is_same_value = event_target:dtp_q_12_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_6 is_same_value = event_target:dtp_q_13_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_6 is_same_value = event_target:dtp_q_14_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_6 is_same_value = event_target:dtp_q_15_6 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_6 is_same_value = event_target:dtp_q_16_6 }
+	}
+}
+
+dtp_q_hint_7 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_7 is_same_value = event_target:dtp_q_1_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_7 is_same_value = event_target:dtp_q_2_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_7 is_same_value = event_target:dtp_q_3_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_7 is_same_value = event_target:dtp_q_4_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_7 is_same_value = event_target:dtp_q_5_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_7 is_same_value = event_target:dtp_q_6_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_7 is_same_value = event_target:dtp_q_7_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_7 is_same_value = event_target:dtp_q_8_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_7 is_same_value = event_target:dtp_q_9_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_7 is_same_value = event_target:dtp_q_10_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_7 is_same_value = event_target:dtp_q_11_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_7 is_same_value = event_target:dtp_q_12_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_7 is_same_value = event_target:dtp_q_13_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_7 is_same_value = event_target:dtp_q_14_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_7 is_same_value = event_target:dtp_q_15_7 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_7 is_same_value = event_target:dtp_q_16_7 }
+	}
+}
+
+dtp_q_hint_8 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_8 is_same_value = event_target:dtp_q_1_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_8 is_same_value = event_target:dtp_q_2_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_8 is_same_value = event_target:dtp_q_3_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_8 is_same_value = event_target:dtp_q_4_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_8 is_same_value = event_target:dtp_q_5_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_8 is_same_value = event_target:dtp_q_6_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_8 is_same_value = event_target:dtp_q_7_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_8 is_same_value = event_target:dtp_q_8_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_8 is_same_value = event_target:dtp_q_9_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_8 is_same_value = event_target:dtp_q_10_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_8 is_same_value = event_target:dtp_q_11_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_8 is_same_value = event_target:dtp_q_12_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_8 is_same_value = event_target:dtp_q_13_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_8 is_same_value = event_target:dtp_q_14_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_8 is_same_value = event_target:dtp_q_15_8 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_8 is_same_value = event_target:dtp_q_16_8 }
+	}
+}
+
+dtp_q_hint_9 = {
+	optimize_memory
+	dtp_q_visible = yes
+	NOT = { dtp_q_hint_0 = yes }
+	OR = {
+		AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_9 is_same_value = event_target:dtp_q_1_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_9 is_same_value = event_target:dtp_q_2_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_9 is_same_value = event_target:dtp_q_3_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_9 is_same_value = event_target:dtp_q_4_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_9 is_same_value = event_target:dtp_q_5_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_9 is_same_value = event_target:dtp_q_6_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_9 is_same_value = event_target:dtp_q_7_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_9 is_same_value = event_target:dtp_q_8_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_9 is_same_value = event_target:dtp_q_9_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_9 is_same_value = event_target:dtp_q_10_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_9 is_same_value = event_target:dtp_q_11_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_9 is_same_value = event_target:dtp_q_12_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_9 is_same_value = event_target:dtp_q_13_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_9 is_same_value = event_target:dtp_q_14_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_9 is_same_value = event_target:dtp_q_15_9 }
+		AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_9 is_same_value = event_target:dtp_q_16_9 }
+	}
+}

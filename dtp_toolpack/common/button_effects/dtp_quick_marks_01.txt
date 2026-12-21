@@ -1,0 +1,2166 @@
+# Debug Toolpack 12.2.0 | Quick Marks | Stellaris 4.6.x
+dtp_q_launch0 = {
+	potential = { from = { dtp_q_access = yes } NOT = { from = { has_country_flag = dtp_q_open NOT = { has_country_flag = dtp_open } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 1 } } }
+}
+
+dtp_q_launch1 = {
+	potential = { from = { dtp_q_access = yes } from = { has_country_flag = dtp_q_open NOT = { has_country_flag = dtp_open } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 1 } } }
+}
+
+dtp_q_shortcut = {
+	potential = { from = { dtp_q_access = yes } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 1 } } }
+}
+
+dtp_q_big = {
+	potential = { from = { dtp_q_access = yes } from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 1 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 1 } } }
+}
+
+dtp_q_full = {
+	potential = { from = { dtp_q_access = yes } from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 1 } } from = { NOT = { check_variable = { which = dtp_spage value = 1 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 4 } } }
+}
+
+dtp_q_ctx_planet = {
+	potential = { dtp_q_ctx = yes is_scope_type = planet }
+	allow = { always = yes }
+	effect = { hidden_effect = { if = { limit = { dtp_q_ctx = yes is_scope_type = planet } solar_system = { save_global_event_target_as = dtp_q_pick } dtp_q_send = { C = 6 } clear_global_event_target = dtp_q_pick } } }
+}
+
+dtp_q_ctx_fleet = {
+	potential = { dtp_q_ctx = yes OR = { is_scope_type = fleet is_scope_type = ship } }
+	allow = { always = yes }
+	effect = { hidden_effect = { if = { limit = { dtp_q_ctx = yes OR = { is_scope_type = fleet is_scope_type = ship } } solar_system = { save_global_event_target_as = dtp_q_pick } dtp_q_send = { C = 6 } clear_global_event_target = dtp_q_pick } } }
+}
+
+dtp_q_ctx_starbase = {
+	potential = { dtp_q_ctx = yes OR = { is_scope_type = starbase is_scope_type = ship is_scope_type = fleet } }
+	allow = { always = yes }
+	effect = { hidden_effect = { if = { limit = { dtp_q_ctx = yes OR = { is_scope_type = starbase is_scope_type = ship is_scope_type = fleet } } solar_system = { save_global_event_target_as = dtp_q_pick } dtp_q_send = { C = 6 } clear_global_event_target = dtp_q_pick } } }
+}
+
+dtp_q_show = {
+	potential = { dtp_q_visible = yes }
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_q_advanced = {
+	potential = { dtp_q_visible = yes }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 3 } } }
+}
+
+dtp_q_close = {
+	potential = { dtp_q_visible = yes }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 2 } } }
+}
+
+dtp_q_tab1_0 = {
+	potential = { dtp_q_visible = yes from = { NOT = { check_variable = { which = dtp_q_filter value = 1 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 11 } } }
+}
+
+dtp_q_tab1_1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 1 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 11 } } }
+}
+
+dtp_q_tab2_0 = {
+	potential = { dtp_q_visible = yes from = { NOT = { check_variable = { which = dtp_q_filter value = 2 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 12 } } }
+}
+
+dtp_q_tab2_1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 2 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 12 } } }
+}
+
+dtp_q_tab3_0 = {
+	potential = { dtp_q_visible = yes from = { NOT = { check_variable = { which = dtp_q_filter value = 3 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 13 } } }
+}
+
+dtp_q_tab3_1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 3 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 13 } } }
+}
+
+dtp_q_tab4_0 = {
+	potential = { dtp_q_visible = yes from = { NOT = { check_variable = { which = dtp_q_filter value = 4 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 14 } } }
+}
+
+dtp_q_tab4_1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 4 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 14 } } }
+}
+
+dtp_q_tab5_0 = {
+	potential = { dtp_q_visible = yes from = { NOT = { check_variable = { which = dtp_q_filter value = 5 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 15 } } }
+}
+
+dtp_q_tab5_1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 5 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 15 } } }
+}
+
+dtp_q_tab6_0 = {
+	potential = { dtp_q_visible = yes from = { NOT = { check_variable = { which = dtp_q_filter value = 6 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 16 } } }
+}
+
+dtp_q_tab6_1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 6 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 16 } } }
+}
+
+dtp_q_back = {
+	potential = { dtp_q_visible = yes }
+	allow = { custom_tooltip = { fail_text = dtp_q_need_back OR = { from = { has_country_flag = dtp_q_empty_back } AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_back_1 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_back_2 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_back_3 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_back_4 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_back_5 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_back_6 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_back_7 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_back_8 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_back_9 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_back_10 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_back_11 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_back_12 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_back_13 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_back_14 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_back_15 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_back_16 } } } }
+	effect = { hidden_effect = { dtp_q_send = { C = 8 } } }
+}
+
+dtp_q_home = {
+	potential = { dtp_q_visible = yes }
+	allow = { custom_tooltip = { fail_text = dtp_q_need_cap from = { exists = capital_scope } } }
+	effect = { hidden_effect = { dtp_q_send = { C = 7 } } }
+}
+
+dtp_q_nohome = {
+	potential = { dtp_q_visible = yes NOT = { OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_0 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_0 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_0 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_0 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_0 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_0 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_0 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_0 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_0 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_0 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_0 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_0 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_0 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_0 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_0 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_0 } } } }
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_q_hot0 = {
+	potential = { dtp_q_visible = yes OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_0 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_0 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_0 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_0 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_0 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_0 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_0 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_0 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_0 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_0 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_0 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_0 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_0 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_0 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_0 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_0 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r1_0_00 = {
+	potential = { dtp_q_row = { P = 1 R = 0 } event_target:dtp_q_1_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r1_0_01 = {
+	potential = { dtp_q_row = { P = 1 R = 0 } event_target:dtp_q_1_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r1_0_10 = {
+	potential = { dtp_q_row = { P = 1 R = 0 } event_target:dtp_q_1_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r1_0_11 = {
+	potential = { dtp_q_row = { P = 1 R = 0 } event_target:dtp_q_1_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r2_0_00 = {
+	potential = { dtp_q_row = { P = 2 R = 0 } event_target:dtp_q_2_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r2_0_01 = {
+	potential = { dtp_q_row = { P = 2 R = 0 } event_target:dtp_q_2_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r2_0_10 = {
+	potential = { dtp_q_row = { P = 2 R = 0 } event_target:dtp_q_2_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r2_0_11 = {
+	potential = { dtp_q_row = { P = 2 R = 0 } event_target:dtp_q_2_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r3_0_00 = {
+	potential = { dtp_q_row = { P = 3 R = 0 } event_target:dtp_q_3_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r3_0_01 = {
+	potential = { dtp_q_row = { P = 3 R = 0 } event_target:dtp_q_3_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r3_0_10 = {
+	potential = { dtp_q_row = { P = 3 R = 0 } event_target:dtp_q_3_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r3_0_11 = {
+	potential = { dtp_q_row = { P = 3 R = 0 } event_target:dtp_q_3_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r4_0_00 = {
+	potential = { dtp_q_row = { P = 4 R = 0 } event_target:dtp_q_4_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r4_0_01 = {
+	potential = { dtp_q_row = { P = 4 R = 0 } event_target:dtp_q_4_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r4_0_10 = {
+	potential = { dtp_q_row = { P = 4 R = 0 } event_target:dtp_q_4_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r4_0_11 = {
+	potential = { dtp_q_row = { P = 4 R = 0 } event_target:dtp_q_4_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r5_0_00 = {
+	potential = { dtp_q_row = { P = 5 R = 0 } event_target:dtp_q_5_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r5_0_01 = {
+	potential = { dtp_q_row = { P = 5 R = 0 } event_target:dtp_q_5_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r5_0_10 = {
+	potential = { dtp_q_row = { P = 5 R = 0 } event_target:dtp_q_5_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r5_0_11 = {
+	potential = { dtp_q_row = { P = 5 R = 0 } event_target:dtp_q_5_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r6_0_00 = {
+	potential = { dtp_q_row = { P = 6 R = 0 } event_target:dtp_q_6_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r6_0_01 = {
+	potential = { dtp_q_row = { P = 6 R = 0 } event_target:dtp_q_6_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r6_0_10 = {
+	potential = { dtp_q_row = { P = 6 R = 0 } event_target:dtp_q_6_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r6_0_11 = {
+	potential = { dtp_q_row = { P = 6 R = 0 } event_target:dtp_q_6_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r7_0_00 = {
+	potential = { dtp_q_row = { P = 7 R = 0 } event_target:dtp_q_7_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r7_0_01 = {
+	potential = { dtp_q_row = { P = 7 R = 0 } event_target:dtp_q_7_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r7_0_10 = {
+	potential = { dtp_q_row = { P = 7 R = 0 } event_target:dtp_q_7_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r7_0_11 = {
+	potential = { dtp_q_row = { P = 7 R = 0 } event_target:dtp_q_7_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r8_0_00 = {
+	potential = { dtp_q_row = { P = 8 R = 0 } event_target:dtp_q_8_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r8_0_01 = {
+	potential = { dtp_q_row = { P = 8 R = 0 } event_target:dtp_q_8_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r8_0_10 = {
+	potential = { dtp_q_row = { P = 8 R = 0 } event_target:dtp_q_8_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r8_0_11 = {
+	potential = { dtp_q_row = { P = 8 R = 0 } event_target:dtp_q_8_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r9_0_00 = {
+	potential = { dtp_q_row = { P = 9 R = 0 } event_target:dtp_q_9_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r9_0_01 = {
+	potential = { dtp_q_row = { P = 9 R = 0 } event_target:dtp_q_9_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r9_0_10 = {
+	potential = { dtp_q_row = { P = 9 R = 0 } event_target:dtp_q_9_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r9_0_11 = {
+	potential = { dtp_q_row = { P = 9 R = 0 } event_target:dtp_q_9_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r10_0_00 = {
+	potential = { dtp_q_row = { P = 10 R = 0 } event_target:dtp_q_10_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r10_0_01 = {
+	potential = { dtp_q_row = { P = 10 R = 0 } event_target:dtp_q_10_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r10_0_10 = {
+	potential = { dtp_q_row = { P = 10 R = 0 } event_target:dtp_q_10_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r10_0_11 = {
+	potential = { dtp_q_row = { P = 10 R = 0 } event_target:dtp_q_10_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r11_0_00 = {
+	potential = { dtp_q_row = { P = 11 R = 0 } event_target:dtp_q_11_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r11_0_01 = {
+	potential = { dtp_q_row = { P = 11 R = 0 } event_target:dtp_q_11_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r11_0_10 = {
+	potential = { dtp_q_row = { P = 11 R = 0 } event_target:dtp_q_11_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r11_0_11 = {
+	potential = { dtp_q_row = { P = 11 R = 0 } event_target:dtp_q_11_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r12_0_00 = {
+	potential = { dtp_q_row = { P = 12 R = 0 } event_target:dtp_q_12_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r12_0_01 = {
+	potential = { dtp_q_row = { P = 12 R = 0 } event_target:dtp_q_12_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r12_0_10 = {
+	potential = { dtp_q_row = { P = 12 R = 0 } event_target:dtp_q_12_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r12_0_11 = {
+	potential = { dtp_q_row = { P = 12 R = 0 } event_target:dtp_q_12_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r13_0_00 = {
+	potential = { dtp_q_row = { P = 13 R = 0 } event_target:dtp_q_13_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r13_0_01 = {
+	potential = { dtp_q_row = { P = 13 R = 0 } event_target:dtp_q_13_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r13_0_10 = {
+	potential = { dtp_q_row = { P = 13 R = 0 } event_target:dtp_q_13_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r13_0_11 = {
+	potential = { dtp_q_row = { P = 13 R = 0 } event_target:dtp_q_13_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r14_0_00 = {
+	potential = { dtp_q_row = { P = 14 R = 0 } event_target:dtp_q_14_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r14_0_01 = {
+	potential = { dtp_q_row = { P = 14 R = 0 } event_target:dtp_q_14_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r14_0_10 = {
+	potential = { dtp_q_row = { P = 14 R = 0 } event_target:dtp_q_14_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r14_0_11 = {
+	potential = { dtp_q_row = { P = 14 R = 0 } event_target:dtp_q_14_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r15_0_00 = {
+	potential = { dtp_q_row = { P = 15 R = 0 } event_target:dtp_q_15_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r15_0_01 = {
+	potential = { dtp_q_row = { P = 15 R = 0 } event_target:dtp_q_15_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r15_0_10 = {
+	potential = { dtp_q_row = { P = 15 R = 0 } event_target:dtp_q_15_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r15_0_11 = {
+	potential = { dtp_q_row = { P = 15 R = 0 } event_target:dtp_q_15_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r16_0_00 = {
+	potential = { dtp_q_row = { P = 16 R = 0 } event_target:dtp_q_16_0 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r16_0_01 = {
+	potential = { dtp_q_row = { P = 16 R = 0 } event_target:dtp_q_16_0 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r16_0_10 = {
+	potential = { dtp_q_row = { P = 16 R = 0 } event_target:dtp_q_16_0 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_r16_0_11 = {
+	potential = { dtp_q_row = { P = 16 R = 0 } event_target:dtp_q_16_0 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 20 } } }
+}
+
+dtp_q_near1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_relative value >= 1 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 31 } } }
+}
+
+dtp_q_hot1 = {
+	potential = { dtp_q_visible = yes OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_1 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_1 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_1 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_1 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_1 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_1 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_1 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_1 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_1 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_1 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_1 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_1 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_1 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_1 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_1 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_1 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r1_1_00 = {
+	potential = { dtp_q_row = { P = 1 R = 1 } event_target:dtp_q_1_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r1_1_01 = {
+	potential = { dtp_q_row = { P = 1 R = 1 } event_target:dtp_q_1_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r1_1_10 = {
+	potential = { dtp_q_row = { P = 1 R = 1 } event_target:dtp_q_1_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r1_1_11 = {
+	potential = { dtp_q_row = { P = 1 R = 1 } event_target:dtp_q_1_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r2_1_00 = {
+	potential = { dtp_q_row = { P = 2 R = 1 } event_target:dtp_q_2_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r2_1_01 = {
+	potential = { dtp_q_row = { P = 2 R = 1 } event_target:dtp_q_2_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r2_1_10 = {
+	potential = { dtp_q_row = { P = 2 R = 1 } event_target:dtp_q_2_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r2_1_11 = {
+	potential = { dtp_q_row = { P = 2 R = 1 } event_target:dtp_q_2_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r3_1_00 = {
+	potential = { dtp_q_row = { P = 3 R = 1 } event_target:dtp_q_3_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r3_1_01 = {
+	potential = { dtp_q_row = { P = 3 R = 1 } event_target:dtp_q_3_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r3_1_10 = {
+	potential = { dtp_q_row = { P = 3 R = 1 } event_target:dtp_q_3_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r3_1_11 = {
+	potential = { dtp_q_row = { P = 3 R = 1 } event_target:dtp_q_3_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r4_1_00 = {
+	potential = { dtp_q_row = { P = 4 R = 1 } event_target:dtp_q_4_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r4_1_01 = {
+	potential = { dtp_q_row = { P = 4 R = 1 } event_target:dtp_q_4_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r4_1_10 = {
+	potential = { dtp_q_row = { P = 4 R = 1 } event_target:dtp_q_4_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r4_1_11 = {
+	potential = { dtp_q_row = { P = 4 R = 1 } event_target:dtp_q_4_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r5_1_00 = {
+	potential = { dtp_q_row = { P = 5 R = 1 } event_target:dtp_q_5_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r5_1_01 = {
+	potential = { dtp_q_row = { P = 5 R = 1 } event_target:dtp_q_5_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r5_1_10 = {
+	potential = { dtp_q_row = { P = 5 R = 1 } event_target:dtp_q_5_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r5_1_11 = {
+	potential = { dtp_q_row = { P = 5 R = 1 } event_target:dtp_q_5_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r6_1_00 = {
+	potential = { dtp_q_row = { P = 6 R = 1 } event_target:dtp_q_6_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r6_1_01 = {
+	potential = { dtp_q_row = { P = 6 R = 1 } event_target:dtp_q_6_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r6_1_10 = {
+	potential = { dtp_q_row = { P = 6 R = 1 } event_target:dtp_q_6_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r6_1_11 = {
+	potential = { dtp_q_row = { P = 6 R = 1 } event_target:dtp_q_6_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r7_1_00 = {
+	potential = { dtp_q_row = { P = 7 R = 1 } event_target:dtp_q_7_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r7_1_01 = {
+	potential = { dtp_q_row = { P = 7 R = 1 } event_target:dtp_q_7_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r7_1_10 = {
+	potential = { dtp_q_row = { P = 7 R = 1 } event_target:dtp_q_7_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r7_1_11 = {
+	potential = { dtp_q_row = { P = 7 R = 1 } event_target:dtp_q_7_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r8_1_00 = {
+	potential = { dtp_q_row = { P = 8 R = 1 } event_target:dtp_q_8_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r8_1_01 = {
+	potential = { dtp_q_row = { P = 8 R = 1 } event_target:dtp_q_8_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r8_1_10 = {
+	potential = { dtp_q_row = { P = 8 R = 1 } event_target:dtp_q_8_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r8_1_11 = {
+	potential = { dtp_q_row = { P = 8 R = 1 } event_target:dtp_q_8_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r9_1_00 = {
+	potential = { dtp_q_row = { P = 9 R = 1 } event_target:dtp_q_9_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r9_1_01 = {
+	potential = { dtp_q_row = { P = 9 R = 1 } event_target:dtp_q_9_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r9_1_10 = {
+	potential = { dtp_q_row = { P = 9 R = 1 } event_target:dtp_q_9_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r9_1_11 = {
+	potential = { dtp_q_row = { P = 9 R = 1 } event_target:dtp_q_9_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r10_1_00 = {
+	potential = { dtp_q_row = { P = 10 R = 1 } event_target:dtp_q_10_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r10_1_01 = {
+	potential = { dtp_q_row = { P = 10 R = 1 } event_target:dtp_q_10_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r10_1_10 = {
+	potential = { dtp_q_row = { P = 10 R = 1 } event_target:dtp_q_10_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r10_1_11 = {
+	potential = { dtp_q_row = { P = 10 R = 1 } event_target:dtp_q_10_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r11_1_00 = {
+	potential = { dtp_q_row = { P = 11 R = 1 } event_target:dtp_q_11_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r11_1_01 = {
+	potential = { dtp_q_row = { P = 11 R = 1 } event_target:dtp_q_11_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r11_1_10 = {
+	potential = { dtp_q_row = { P = 11 R = 1 } event_target:dtp_q_11_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r11_1_11 = {
+	potential = { dtp_q_row = { P = 11 R = 1 } event_target:dtp_q_11_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r12_1_00 = {
+	potential = { dtp_q_row = { P = 12 R = 1 } event_target:dtp_q_12_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r12_1_01 = {
+	potential = { dtp_q_row = { P = 12 R = 1 } event_target:dtp_q_12_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r12_1_10 = {
+	potential = { dtp_q_row = { P = 12 R = 1 } event_target:dtp_q_12_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r12_1_11 = {
+	potential = { dtp_q_row = { P = 12 R = 1 } event_target:dtp_q_12_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r13_1_00 = {
+	potential = { dtp_q_row = { P = 13 R = 1 } event_target:dtp_q_13_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r13_1_01 = {
+	potential = { dtp_q_row = { P = 13 R = 1 } event_target:dtp_q_13_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r13_1_10 = {
+	potential = { dtp_q_row = { P = 13 R = 1 } event_target:dtp_q_13_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r13_1_11 = {
+	potential = { dtp_q_row = { P = 13 R = 1 } event_target:dtp_q_13_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r14_1_00 = {
+	potential = { dtp_q_row = { P = 14 R = 1 } event_target:dtp_q_14_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r14_1_01 = {
+	potential = { dtp_q_row = { P = 14 R = 1 } event_target:dtp_q_14_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r14_1_10 = {
+	potential = { dtp_q_row = { P = 14 R = 1 } event_target:dtp_q_14_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r14_1_11 = {
+	potential = { dtp_q_row = { P = 14 R = 1 } event_target:dtp_q_14_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r15_1_00 = {
+	potential = { dtp_q_row = { P = 15 R = 1 } event_target:dtp_q_15_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r15_1_01 = {
+	potential = { dtp_q_row = { P = 15 R = 1 } event_target:dtp_q_15_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r15_1_10 = {
+	potential = { dtp_q_row = { P = 15 R = 1 } event_target:dtp_q_15_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r15_1_11 = {
+	potential = { dtp_q_row = { P = 15 R = 1 } event_target:dtp_q_15_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r16_1_00 = {
+	potential = { dtp_q_row = { P = 16 R = 1 } event_target:dtp_q_16_1 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r16_1_01 = {
+	potential = { dtp_q_row = { P = 16 R = 1 } event_target:dtp_q_16_1 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r16_1_10 = {
+	potential = { dtp_q_row = { P = 16 R = 1 } event_target:dtp_q_16_1 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_r16_1_11 = {
+	potential = { dtp_q_row = { P = 16 R = 1 } event_target:dtp_q_16_1 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 21 } } }
+}
+
+dtp_q_near2 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_relative value >= 2 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 32 } } }
+}
+
+dtp_q_hot2 = {
+	potential = { dtp_q_visible = yes OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_2 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_2 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_2 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_2 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_2 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_2 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_2 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_2 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_2 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_2 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_2 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_2 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_2 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_2 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_2 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_2 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r1_2_00 = {
+	potential = { dtp_q_row = { P = 1 R = 2 } event_target:dtp_q_1_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r1_2_01 = {
+	potential = { dtp_q_row = { P = 1 R = 2 } event_target:dtp_q_1_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r1_2_10 = {
+	potential = { dtp_q_row = { P = 1 R = 2 } event_target:dtp_q_1_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r1_2_11 = {
+	potential = { dtp_q_row = { P = 1 R = 2 } event_target:dtp_q_1_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r2_2_00 = {
+	potential = { dtp_q_row = { P = 2 R = 2 } event_target:dtp_q_2_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r2_2_01 = {
+	potential = { dtp_q_row = { P = 2 R = 2 } event_target:dtp_q_2_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r2_2_10 = {
+	potential = { dtp_q_row = { P = 2 R = 2 } event_target:dtp_q_2_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r2_2_11 = {
+	potential = { dtp_q_row = { P = 2 R = 2 } event_target:dtp_q_2_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r3_2_00 = {
+	potential = { dtp_q_row = { P = 3 R = 2 } event_target:dtp_q_3_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r3_2_01 = {
+	potential = { dtp_q_row = { P = 3 R = 2 } event_target:dtp_q_3_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r3_2_10 = {
+	potential = { dtp_q_row = { P = 3 R = 2 } event_target:dtp_q_3_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r3_2_11 = {
+	potential = { dtp_q_row = { P = 3 R = 2 } event_target:dtp_q_3_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r4_2_00 = {
+	potential = { dtp_q_row = { P = 4 R = 2 } event_target:dtp_q_4_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r4_2_01 = {
+	potential = { dtp_q_row = { P = 4 R = 2 } event_target:dtp_q_4_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r4_2_10 = {
+	potential = { dtp_q_row = { P = 4 R = 2 } event_target:dtp_q_4_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r4_2_11 = {
+	potential = { dtp_q_row = { P = 4 R = 2 } event_target:dtp_q_4_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r5_2_00 = {
+	potential = { dtp_q_row = { P = 5 R = 2 } event_target:dtp_q_5_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r5_2_01 = {
+	potential = { dtp_q_row = { P = 5 R = 2 } event_target:dtp_q_5_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r5_2_10 = {
+	potential = { dtp_q_row = { P = 5 R = 2 } event_target:dtp_q_5_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r5_2_11 = {
+	potential = { dtp_q_row = { P = 5 R = 2 } event_target:dtp_q_5_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r6_2_00 = {
+	potential = { dtp_q_row = { P = 6 R = 2 } event_target:dtp_q_6_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r6_2_01 = {
+	potential = { dtp_q_row = { P = 6 R = 2 } event_target:dtp_q_6_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r6_2_10 = {
+	potential = { dtp_q_row = { P = 6 R = 2 } event_target:dtp_q_6_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r6_2_11 = {
+	potential = { dtp_q_row = { P = 6 R = 2 } event_target:dtp_q_6_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r7_2_00 = {
+	potential = { dtp_q_row = { P = 7 R = 2 } event_target:dtp_q_7_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r7_2_01 = {
+	potential = { dtp_q_row = { P = 7 R = 2 } event_target:dtp_q_7_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r7_2_10 = {
+	potential = { dtp_q_row = { P = 7 R = 2 } event_target:dtp_q_7_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r7_2_11 = {
+	potential = { dtp_q_row = { P = 7 R = 2 } event_target:dtp_q_7_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r8_2_00 = {
+	potential = { dtp_q_row = { P = 8 R = 2 } event_target:dtp_q_8_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r8_2_01 = {
+	potential = { dtp_q_row = { P = 8 R = 2 } event_target:dtp_q_8_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r8_2_10 = {
+	potential = { dtp_q_row = { P = 8 R = 2 } event_target:dtp_q_8_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r8_2_11 = {
+	potential = { dtp_q_row = { P = 8 R = 2 } event_target:dtp_q_8_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r9_2_00 = {
+	potential = { dtp_q_row = { P = 9 R = 2 } event_target:dtp_q_9_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r9_2_01 = {
+	potential = { dtp_q_row = { P = 9 R = 2 } event_target:dtp_q_9_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r9_2_10 = {
+	potential = { dtp_q_row = { P = 9 R = 2 } event_target:dtp_q_9_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r9_2_11 = {
+	potential = { dtp_q_row = { P = 9 R = 2 } event_target:dtp_q_9_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r10_2_00 = {
+	potential = { dtp_q_row = { P = 10 R = 2 } event_target:dtp_q_10_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r10_2_01 = {
+	potential = { dtp_q_row = { P = 10 R = 2 } event_target:dtp_q_10_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r10_2_10 = {
+	potential = { dtp_q_row = { P = 10 R = 2 } event_target:dtp_q_10_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r10_2_11 = {
+	potential = { dtp_q_row = { P = 10 R = 2 } event_target:dtp_q_10_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r11_2_00 = {
+	potential = { dtp_q_row = { P = 11 R = 2 } event_target:dtp_q_11_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r11_2_01 = {
+	potential = { dtp_q_row = { P = 11 R = 2 } event_target:dtp_q_11_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r11_2_10 = {
+	potential = { dtp_q_row = { P = 11 R = 2 } event_target:dtp_q_11_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r11_2_11 = {
+	potential = { dtp_q_row = { P = 11 R = 2 } event_target:dtp_q_11_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r12_2_00 = {
+	potential = { dtp_q_row = { P = 12 R = 2 } event_target:dtp_q_12_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r12_2_01 = {
+	potential = { dtp_q_row = { P = 12 R = 2 } event_target:dtp_q_12_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r12_2_10 = {
+	potential = { dtp_q_row = { P = 12 R = 2 } event_target:dtp_q_12_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r12_2_11 = {
+	potential = { dtp_q_row = { P = 12 R = 2 } event_target:dtp_q_12_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r13_2_00 = {
+	potential = { dtp_q_row = { P = 13 R = 2 } event_target:dtp_q_13_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r13_2_01 = {
+	potential = { dtp_q_row = { P = 13 R = 2 } event_target:dtp_q_13_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r13_2_10 = {
+	potential = { dtp_q_row = { P = 13 R = 2 } event_target:dtp_q_13_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r13_2_11 = {
+	potential = { dtp_q_row = { P = 13 R = 2 } event_target:dtp_q_13_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r14_2_00 = {
+	potential = { dtp_q_row = { P = 14 R = 2 } event_target:dtp_q_14_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r14_2_01 = {
+	potential = { dtp_q_row = { P = 14 R = 2 } event_target:dtp_q_14_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r14_2_10 = {
+	potential = { dtp_q_row = { P = 14 R = 2 } event_target:dtp_q_14_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r14_2_11 = {
+	potential = { dtp_q_row = { P = 14 R = 2 } event_target:dtp_q_14_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r15_2_00 = {
+	potential = { dtp_q_row = { P = 15 R = 2 } event_target:dtp_q_15_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r15_2_01 = {
+	potential = { dtp_q_row = { P = 15 R = 2 } event_target:dtp_q_15_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r15_2_10 = {
+	potential = { dtp_q_row = { P = 15 R = 2 } event_target:dtp_q_15_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r15_2_11 = {
+	potential = { dtp_q_row = { P = 15 R = 2 } event_target:dtp_q_15_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r16_2_00 = {
+	potential = { dtp_q_row = { P = 16 R = 2 } event_target:dtp_q_16_2 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r16_2_01 = {
+	potential = { dtp_q_row = { P = 16 R = 2 } event_target:dtp_q_16_2 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r16_2_10 = {
+	potential = { dtp_q_row = { P = 16 R = 2 } event_target:dtp_q_16_2 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_r16_2_11 = {
+	potential = { dtp_q_row = { P = 16 R = 2 } event_target:dtp_q_16_2 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 22 } } }
+}
+
+dtp_q_near3 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_relative value >= 3 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 33 } } }
+}
+
+dtp_q_hot3 = {
+	potential = { dtp_q_visible = yes OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_3 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_3 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_3 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_3 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_3 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_3 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_3 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_3 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_3 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_3 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_3 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_3 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_3 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_3 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_3 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_3 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r1_3_00 = {
+	potential = { dtp_q_row = { P = 1 R = 3 } event_target:dtp_q_1_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r1_3_01 = {
+	potential = { dtp_q_row = { P = 1 R = 3 } event_target:dtp_q_1_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r1_3_10 = {
+	potential = { dtp_q_row = { P = 1 R = 3 } event_target:dtp_q_1_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r1_3_11 = {
+	potential = { dtp_q_row = { P = 1 R = 3 } event_target:dtp_q_1_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r2_3_00 = {
+	potential = { dtp_q_row = { P = 2 R = 3 } event_target:dtp_q_2_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r2_3_01 = {
+	potential = { dtp_q_row = { P = 2 R = 3 } event_target:dtp_q_2_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r2_3_10 = {
+	potential = { dtp_q_row = { P = 2 R = 3 } event_target:dtp_q_2_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r2_3_11 = {
+	potential = { dtp_q_row = { P = 2 R = 3 } event_target:dtp_q_2_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r3_3_00 = {
+	potential = { dtp_q_row = { P = 3 R = 3 } event_target:dtp_q_3_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r3_3_01 = {
+	potential = { dtp_q_row = { P = 3 R = 3 } event_target:dtp_q_3_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r3_3_10 = {
+	potential = { dtp_q_row = { P = 3 R = 3 } event_target:dtp_q_3_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r3_3_11 = {
+	potential = { dtp_q_row = { P = 3 R = 3 } event_target:dtp_q_3_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r4_3_00 = {
+	potential = { dtp_q_row = { P = 4 R = 3 } event_target:dtp_q_4_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r4_3_01 = {
+	potential = { dtp_q_row = { P = 4 R = 3 } event_target:dtp_q_4_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r4_3_10 = {
+	potential = { dtp_q_row = { P = 4 R = 3 } event_target:dtp_q_4_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r4_3_11 = {
+	potential = { dtp_q_row = { P = 4 R = 3 } event_target:dtp_q_4_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r5_3_00 = {
+	potential = { dtp_q_row = { P = 5 R = 3 } event_target:dtp_q_5_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r5_3_01 = {
+	potential = { dtp_q_row = { P = 5 R = 3 } event_target:dtp_q_5_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r5_3_10 = {
+	potential = { dtp_q_row = { P = 5 R = 3 } event_target:dtp_q_5_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r5_3_11 = {
+	potential = { dtp_q_row = { P = 5 R = 3 } event_target:dtp_q_5_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r6_3_00 = {
+	potential = { dtp_q_row = { P = 6 R = 3 } event_target:dtp_q_6_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r6_3_01 = {
+	potential = { dtp_q_row = { P = 6 R = 3 } event_target:dtp_q_6_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r6_3_10 = {
+	potential = { dtp_q_row = { P = 6 R = 3 } event_target:dtp_q_6_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r6_3_11 = {
+	potential = { dtp_q_row = { P = 6 R = 3 } event_target:dtp_q_6_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r7_3_00 = {
+	potential = { dtp_q_row = { P = 7 R = 3 } event_target:dtp_q_7_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r7_3_01 = {
+	potential = { dtp_q_row = { P = 7 R = 3 } event_target:dtp_q_7_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r7_3_10 = {
+	potential = { dtp_q_row = { P = 7 R = 3 } event_target:dtp_q_7_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r7_3_11 = {
+	potential = { dtp_q_row = { P = 7 R = 3 } event_target:dtp_q_7_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r8_3_00 = {
+	potential = { dtp_q_row = { P = 8 R = 3 } event_target:dtp_q_8_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r8_3_01 = {
+	potential = { dtp_q_row = { P = 8 R = 3 } event_target:dtp_q_8_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r8_3_10 = {
+	potential = { dtp_q_row = { P = 8 R = 3 } event_target:dtp_q_8_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r8_3_11 = {
+	potential = { dtp_q_row = { P = 8 R = 3 } event_target:dtp_q_8_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r9_3_00 = {
+	potential = { dtp_q_row = { P = 9 R = 3 } event_target:dtp_q_9_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r9_3_01 = {
+	potential = { dtp_q_row = { P = 9 R = 3 } event_target:dtp_q_9_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r9_3_10 = {
+	potential = { dtp_q_row = { P = 9 R = 3 } event_target:dtp_q_9_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r9_3_11 = {
+	potential = { dtp_q_row = { P = 9 R = 3 } event_target:dtp_q_9_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r10_3_00 = {
+	potential = { dtp_q_row = { P = 10 R = 3 } event_target:dtp_q_10_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r10_3_01 = {
+	potential = { dtp_q_row = { P = 10 R = 3 } event_target:dtp_q_10_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r10_3_10 = {
+	potential = { dtp_q_row = { P = 10 R = 3 } event_target:dtp_q_10_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r10_3_11 = {
+	potential = { dtp_q_row = { P = 10 R = 3 } event_target:dtp_q_10_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r11_3_00 = {
+	potential = { dtp_q_row = { P = 11 R = 3 } event_target:dtp_q_11_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r11_3_01 = {
+	potential = { dtp_q_row = { P = 11 R = 3 } event_target:dtp_q_11_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r11_3_10 = {
+	potential = { dtp_q_row = { P = 11 R = 3 } event_target:dtp_q_11_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r11_3_11 = {
+	potential = { dtp_q_row = { P = 11 R = 3 } event_target:dtp_q_11_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r12_3_00 = {
+	potential = { dtp_q_row = { P = 12 R = 3 } event_target:dtp_q_12_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r12_3_01 = {
+	potential = { dtp_q_row = { P = 12 R = 3 } event_target:dtp_q_12_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r12_3_10 = {
+	potential = { dtp_q_row = { P = 12 R = 3 } event_target:dtp_q_12_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r12_3_11 = {
+	potential = { dtp_q_row = { P = 12 R = 3 } event_target:dtp_q_12_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r13_3_00 = {
+	potential = { dtp_q_row = { P = 13 R = 3 } event_target:dtp_q_13_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r13_3_01 = {
+	potential = { dtp_q_row = { P = 13 R = 3 } event_target:dtp_q_13_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r13_3_10 = {
+	potential = { dtp_q_row = { P = 13 R = 3 } event_target:dtp_q_13_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r13_3_11 = {
+	potential = { dtp_q_row = { P = 13 R = 3 } event_target:dtp_q_13_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r14_3_00 = {
+	potential = { dtp_q_row = { P = 14 R = 3 } event_target:dtp_q_14_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r14_3_01 = {
+	potential = { dtp_q_row = { P = 14 R = 3 } event_target:dtp_q_14_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r14_3_10 = {
+	potential = { dtp_q_row = { P = 14 R = 3 } event_target:dtp_q_14_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r14_3_11 = {
+	potential = { dtp_q_row = { P = 14 R = 3 } event_target:dtp_q_14_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r15_3_00 = {
+	potential = { dtp_q_row = { P = 15 R = 3 } event_target:dtp_q_15_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r15_3_01 = {
+	potential = { dtp_q_row = { P = 15 R = 3 } event_target:dtp_q_15_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r15_3_10 = {
+	potential = { dtp_q_row = { P = 15 R = 3 } event_target:dtp_q_15_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r15_3_11 = {
+	potential = { dtp_q_row = { P = 15 R = 3 } event_target:dtp_q_15_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r16_3_00 = {
+	potential = { dtp_q_row = { P = 16 R = 3 } event_target:dtp_q_16_3 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r16_3_01 = {
+	potential = { dtp_q_row = { P = 16 R = 3 } event_target:dtp_q_16_3 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r16_3_10 = {
+	potential = { dtp_q_row = { P = 16 R = 3 } event_target:dtp_q_16_3 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_r16_3_11 = {
+	potential = { dtp_q_row = { P = 16 R = 3 } event_target:dtp_q_16_3 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 23 } } }
+}
+
+dtp_q_near4 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_relative value >= 4 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 34 } } }
+}
+
+dtp_q_hot4 = {
+	potential = { dtp_q_visible = yes OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_q_1_4 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_q_2_4 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_q_3_4 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_q_4_4 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_q_5_4 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_q_6_4 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_q_7_4 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_q_8_4 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_q_9_4 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_q_10_4 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_q_11_4 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_q_12_4 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_q_13_4 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_q_14_4 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_q_15_4 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_q_16_4 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r1_4_00 = {
+	potential = { dtp_q_row = { P = 1 R = 4 } event_target:dtp_q_1_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r1_4_01 = {
+	potential = { dtp_q_row = { P = 1 R = 4 } event_target:dtp_q_1_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r1_4_10 = {
+	potential = { dtp_q_row = { P = 1 R = 4 } event_target:dtp_q_1_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r1_4_11 = {
+	potential = { dtp_q_row = { P = 1 R = 4 } event_target:dtp_q_1_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r2_4_00 = {
+	potential = { dtp_q_row = { P = 2 R = 4 } event_target:dtp_q_2_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r2_4_01 = {
+	potential = { dtp_q_row = { P = 2 R = 4 } event_target:dtp_q_2_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r2_4_10 = {
+	potential = { dtp_q_row = { P = 2 R = 4 } event_target:dtp_q_2_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r2_4_11 = {
+	potential = { dtp_q_row = { P = 2 R = 4 } event_target:dtp_q_2_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r3_4_00 = {
+	potential = { dtp_q_row = { P = 3 R = 4 } event_target:dtp_q_3_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r3_4_01 = {
+	potential = { dtp_q_row = { P = 3 R = 4 } event_target:dtp_q_3_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r3_4_10 = {
+	potential = { dtp_q_row = { P = 3 R = 4 } event_target:dtp_q_3_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r3_4_11 = {
+	potential = { dtp_q_row = { P = 3 R = 4 } event_target:dtp_q_3_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r4_4_00 = {
+	potential = { dtp_q_row = { P = 4 R = 4 } event_target:dtp_q_4_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r4_4_01 = {
+	potential = { dtp_q_row = { P = 4 R = 4 } event_target:dtp_q_4_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r4_4_10 = {
+	potential = { dtp_q_row = { P = 4 R = 4 } event_target:dtp_q_4_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r4_4_11 = {
+	potential = { dtp_q_row = { P = 4 R = 4 } event_target:dtp_q_4_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r5_4_00 = {
+	potential = { dtp_q_row = { P = 5 R = 4 } event_target:dtp_q_5_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r5_4_01 = {
+	potential = { dtp_q_row = { P = 5 R = 4 } event_target:dtp_q_5_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r5_4_10 = {
+	potential = { dtp_q_row = { P = 5 R = 4 } event_target:dtp_q_5_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r5_4_11 = {
+	potential = { dtp_q_row = { P = 5 R = 4 } event_target:dtp_q_5_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r6_4_00 = {
+	potential = { dtp_q_row = { P = 6 R = 4 } event_target:dtp_q_6_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r6_4_01 = {
+	potential = { dtp_q_row = { P = 6 R = 4 } event_target:dtp_q_6_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r6_4_10 = {
+	potential = { dtp_q_row = { P = 6 R = 4 } event_target:dtp_q_6_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r6_4_11 = {
+	potential = { dtp_q_row = { P = 6 R = 4 } event_target:dtp_q_6_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r7_4_00 = {
+	potential = { dtp_q_row = { P = 7 R = 4 } event_target:dtp_q_7_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r7_4_01 = {
+	potential = { dtp_q_row = { P = 7 R = 4 } event_target:dtp_q_7_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r7_4_10 = {
+	potential = { dtp_q_row = { P = 7 R = 4 } event_target:dtp_q_7_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r7_4_11 = {
+	potential = { dtp_q_row = { P = 7 R = 4 } event_target:dtp_q_7_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r8_4_00 = {
+	potential = { dtp_q_row = { P = 8 R = 4 } event_target:dtp_q_8_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r8_4_01 = {
+	potential = { dtp_q_row = { P = 8 R = 4 } event_target:dtp_q_8_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r8_4_10 = {
+	potential = { dtp_q_row = { P = 8 R = 4 } event_target:dtp_q_8_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r8_4_11 = {
+	potential = { dtp_q_row = { P = 8 R = 4 } event_target:dtp_q_8_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r9_4_00 = {
+	potential = { dtp_q_row = { P = 9 R = 4 } event_target:dtp_q_9_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r9_4_01 = {
+	potential = { dtp_q_row = { P = 9 R = 4 } event_target:dtp_q_9_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r9_4_10 = {
+	potential = { dtp_q_row = { P = 9 R = 4 } event_target:dtp_q_9_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r9_4_11 = {
+	potential = { dtp_q_row = { P = 9 R = 4 } event_target:dtp_q_9_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r10_4_00 = {
+	potential = { dtp_q_row = { P = 10 R = 4 } event_target:dtp_q_10_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r10_4_01 = {
+	potential = { dtp_q_row = { P = 10 R = 4 } event_target:dtp_q_10_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r10_4_10 = {
+	potential = { dtp_q_row = { P = 10 R = 4 } event_target:dtp_q_10_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r10_4_11 = {
+	potential = { dtp_q_row = { P = 10 R = 4 } event_target:dtp_q_10_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r11_4_00 = {
+	potential = { dtp_q_row = { P = 11 R = 4 } event_target:dtp_q_11_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r11_4_01 = {
+	potential = { dtp_q_row = { P = 11 R = 4 } event_target:dtp_q_11_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r11_4_10 = {
+	potential = { dtp_q_row = { P = 11 R = 4 } event_target:dtp_q_11_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r11_4_11 = {
+	potential = { dtp_q_row = { P = 11 R = 4 } event_target:dtp_q_11_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r12_4_00 = {
+	potential = { dtp_q_row = { P = 12 R = 4 } event_target:dtp_q_12_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r12_4_01 = {
+	potential = { dtp_q_row = { P = 12 R = 4 } event_target:dtp_q_12_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r12_4_10 = {
+	potential = { dtp_q_row = { P = 12 R = 4 } event_target:dtp_q_12_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r12_4_11 = {
+	potential = { dtp_q_row = { P = 12 R = 4 } event_target:dtp_q_12_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r13_4_00 = {
+	potential = { dtp_q_row = { P = 13 R = 4 } event_target:dtp_q_13_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r13_4_01 = {
+	potential = { dtp_q_row = { P = 13 R = 4 } event_target:dtp_q_13_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r13_4_10 = {
+	potential = { dtp_q_row = { P = 13 R = 4 } event_target:dtp_q_13_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r13_4_11 = {
+	potential = { dtp_q_row = { P = 13 R = 4 } event_target:dtp_q_13_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r14_4_00 = {
+	potential = { dtp_q_row = { P = 14 R = 4 } event_target:dtp_q_14_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r14_4_01 = {
+	potential = { dtp_q_row = { P = 14 R = 4 } event_target:dtp_q_14_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r14_4_10 = {
+	potential = { dtp_q_row = { P = 14 R = 4 } event_target:dtp_q_14_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r14_4_11 = {
+	potential = { dtp_q_row = { P = 14 R = 4 } event_target:dtp_q_14_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r15_4_00 = {
+	potential = { dtp_q_row = { P = 15 R = 4 } event_target:dtp_q_15_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r15_4_01 = {
+	potential = { dtp_q_row = { P = 15 R = 4 } event_target:dtp_q_15_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r15_4_10 = {
+	potential = { dtp_q_row = { P = 15 R = 4 } event_target:dtp_q_15_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r15_4_11 = {
+	potential = { dtp_q_row = { P = 15 R = 4 } event_target:dtp_q_15_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r16_4_00 = {
+	potential = { dtp_q_row = { P = 16 R = 4 } event_target:dtp_q_16_4 = { NOT = { has_star_flag = dtp_marked } NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r16_4_01 = {
+	potential = { dtp_q_row = { P = 16 R = 4 } event_target:dtp_q_16_4 = { NOT = { has_star_flag = dtp_marked } exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r16_4_10 = {
+	potential = { dtp_q_row = { P = 16 R = 4 } event_target:dtp_q_16_4 = { has_star_flag = dtp_marked NOT = { exists = owner } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_r16_4_11 = {
+	potential = { dtp_q_row = { P = 16 R = 4 } event_target:dtp_q_16_4 = { has_star_flag = dtp_marked exists = owner } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 24 } } }
+}
+
+dtp_q_near5 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_relative value >= 5 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 35 } } }
+}
+
+dtp_q_tab7_0 = {
+	potential = { dtp_q_visible = yes from = { NOT = { check_variable = { which = dtp_q_filter value = 7 } } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 17 } } }
+}
+
+dtp_q_tab7_1 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 7 } } }
+	allow = { always = yes }
+	effect = { hidden_effect = { dtp_q_send = { C = 17 } } }
+}
+
+dtp_q_empty7 = {
+	potential = { dtp_q_visible = yes from = { check_variable = { which = dtp_q_filter value = 7 } check_variable = { which = dtp_q_total value = 0 } } }
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_q_capa = {
+    potential = { dtp_q_visible = yes }
+    allow = { custom_tooltip = { fail_text = dtp_q_nocapa OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_tc_1 event_target:dtp_tc_1 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_tc_2 event_target:dtp_tc_2 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_tc_3 event_target:dtp_tc_3 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_tc_4 event_target:dtp_tc_4 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_tc_5 event_target:dtp_tc_5 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_tc_6 event_target:dtp_tc_6 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_tc_7 event_target:dtp_tc_7 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_tc_8 event_target:dtp_tc_8 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_tc_9 event_target:dtp_tc_9 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_tc_10 event_target:dtp_tc_10 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_tc_11 event_target:dtp_tc_11 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_tc_12 event_target:dtp_tc_12 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_tc_13 event_target:dtp_tc_13 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_tc_14 event_target:dtp_tc_14 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_tc_15 event_target:dtp_tc_15 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_tc_16 event_target:dtp_tc_16 = { exists = capital_scope capital_scope = { exists = solar_system } } } } } }
+    effect = { hidden_effect = { dtp_q_send = { C = 54 } } }
+}
+
+dtp_q_capb = {
+    potential = { dtp_q_visible = yes }
+    allow = { custom_tooltip = { fail_text = dtp_q_nocapb OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_rcp_1 event_target:dtp_rcp_1 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_rcp_2 event_target:dtp_rcp_2 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_rcp_3 event_target:dtp_rcp_3 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_rcp_4 event_target:dtp_rcp_4 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_rcp_5 event_target:dtp_rcp_5 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_rcp_6 event_target:dtp_rcp_6 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_rcp_7 event_target:dtp_rcp_7 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_rcp_8 event_target:dtp_rcp_8 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_rcp_9 event_target:dtp_rcp_9 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_rcp_10 event_target:dtp_rcp_10 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_rcp_11 event_target:dtp_rcp_11 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_rcp_12 event_target:dtp_rcp_12 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_rcp_13 event_target:dtp_rcp_13 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_rcp_14 event_target:dtp_rcp_14 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_rcp_15 event_target:dtp_rcp_15 = { exists = capital_scope capital_scope = { exists = solar_system } } } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_rcp_16 event_target:dtp_rcp_16 = { exists = capital_scope capital_scope = { exists = solar_system } } } } } }
+    effect = { hidden_effect = { dtp_q_send = { C = 55 } } }
+}

@@ -1,4 +1,4 @@
-# Debug Toolpack 12.0.0: only the game rules changed by Debug Toolpack (Game Master country type, war ban,
+# Debug Toolpack 12.1.6: only the game rules changed by Debug Toolpack (Game Master country type, war ban,
 # Game Master vision). The game uses the last loaded definition of a rule; every other rule stays as the game or other mods define it.
 
 is_valid_rival = {
@@ -191,10 +191,10 @@ should_surrender_planets_to = {
 		is_crisis_faction = no
 		is_primitive = no
 		OR = { is_country_type = default is_country_type = dtp_gamemaster }
-		NOT = {
-			is_nomadic = yes
-			has_contract = contract_raid_planet_small
-			NOT = { is_at_war_with = this }
+		OR = {
+			is_nomadic = no
+			NOT = { has_contract = contract_raid_planet_small }
+			is_at_war_with = prev
 		}
 	}
 }

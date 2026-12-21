@@ -1,0 +1,40 @@
+# Debug Toolpack 12.5.0
+dtp_v_seat = {
+    optimize_memory
+    from = { check_variable = { which = dtp_pidx value >= 1 } check_variable = { which = dtp_pidx value <= 16 } NOT = { has_country_flag = dtp_v_blocked } }
+}
+
+dtp_v_editor = {
+    optimize_memory
+    dtp_b_view = yes dtp_b_owner = yes from = { has_country_flag = dtp_v_edit }
+}
+
+dtp_v_checked = {
+    optimize_memory
+    OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } has_country_flag = dtp_v_pick_1 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } has_country_flag = dtp_v_pick_2 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } has_country_flag = dtp_v_pick_3 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } has_country_flag = dtp_v_pick_4 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } has_country_flag = dtp_v_pick_5 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } has_country_flag = dtp_v_pick_6 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } has_country_flag = dtp_v_pick_7 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } has_country_flag = dtp_v_pick_8 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } has_country_flag = dtp_v_pick_9 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } has_country_flag = dtp_v_pick_10 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } has_country_flag = dtp_v_pick_11 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } has_country_flag = dtp_v_pick_12 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } has_country_flag = dtp_v_pick_13 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } has_country_flag = dtp_v_pick_14 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } has_country_flag = dtp_v_pick_15 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } has_country_flag = dtp_v_pick_16 } }
+}
+
+dtp_v_eligible = {
+    optimize_memory
+    dx0wny0 = yes OR = { AND = { from = { NOT = { has_country_flag = dtp_v_custom } } is_ai = no } AND = { from = { has_country_flag = dtp_v_custom } dtp_v_checked = yes } }
+}
+
+dtp_v_ai_changed = {
+    optimize_memory
+    OR = { AND = { is_ai = yes NOT = { has_country_flag = dtp_v_ai } } AND = { is_ai = no has_country_flag = dtp_v_ai } }
+}
+
+dtp_v_pair = {
+    optimize_memory
+    from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 1 } } from = { NOT = { check_variable = { which = dtp_spage value = 1 } } check_variable = { which = dtp_mcount value = 2 } has_country_flag = dtp_u_counted } NOT = { has_global_flag = dtp_q_dirty } exists = event_target:dtp_ml_1 exists = event_target:dtp_ml_2 NOT = { exists = event_target:dtp_ml_3 } event_target:dtp_ml_1 = { has_star_flag = dtp_marked NOT = { is_same_value = event_target:dtp_ml_2 } } event_target:dtp_ml_2 = { has_star_flag = dtp_marked }
+}
+
+dtp_v_linked = {
+    optimize_memory
+    event_target:dtp_ml_1 = { has_hyperlane_to = event_target:dtp_ml_2 }
+}
+
+dtp_v_match = {
+    optimize_memory
+    exists = event_target:dtp_v_lock from = { is_same_value = event_target:dtp_v_lock } exists = event_target:dtp_v_a exists = event_target:dtp_v_b event_target:dtp_ml_1 = { is_same_value = event_target:dtp_v_a } event_target:dtp_ml_2 = { is_same_value = event_target:dtp_v_b }
+}

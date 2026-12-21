@@ -1,0 +1,454 @@
+# Debug Toolpack 12.5.0
+dtp_v_page = {
+    optimize_memory
+    if = { limit = { exists = event_target:dtp_b_reader } clear_global_event_target = dtp_b_reader }
+    if = { limit = { exists = event_target:dtp_b_a } clear_global_event_target = dtp_b_a }
+    if = { limit = { exists = event_target:dtp_b_b } clear_global_event_target = dtp_b_b }
+    from = {
+        save_global_event_target_as = dtp_b_reader
+        
+    }
+    if = { limit = { exists = event_target:dtp_t } event_target:dtp_t = { save_global_event_target_as = dtp_b_a } }
+    if = { limit = { exists = event_target:dtp_r } event_target:dtp_r = { save_global_event_target_as = dtp_b_b } }
+    if = { limit = { exists = event_target:dtp_b_row_1 } clear_global_event_target = dtp_b_row_1 }
+    if = { limit = { exists = event_target:dtp_b_row_2 } clear_global_event_target = dtp_b_row_2 }
+    if = { limit = { exists = event_target:dtp_b_row_3 } clear_global_event_target = dtp_b_row_3 }
+    if = { limit = { exists = event_target:dtp_b_row_4 } clear_global_event_target = dtp_b_row_4 }
+    if = { limit = { exists = event_target:dtp_b_row_5 } clear_global_event_target = dtp_b_row_5 }
+    if = { limit = { exists = event_target:dtp_b_row_6 } clear_global_event_target = dtp_b_row_6 }
+    if = { limit = { exists = event_target:dtp_b_row_7 } clear_global_event_target = dtp_b_row_7 }
+    if = { limit = { exists = event_target:dtp_b_row_8 } clear_global_event_target = dtp_b_row_8 }
+    if = { limit = { exists = event_target:dtp_b_row_9 } clear_global_event_target = dtp_b_row_9 }
+    if = { limit = { exists = event_target:dtp_b_row_10 } clear_global_event_target = dtp_b_row_10 }
+    from = {
+        set_variable = { which = dtp_v_count value = 0 } set_variable = { which = dtp_b_at value = 0 }
+        subtract_variable = { which = dtp_b_at value = dtp_b_skip }
+    }
+    every_country = {
+        if = { limit = { has_country_flag = dtp_v_ai } remove_country_flag = dtp_v_ai }
+        if = {
+            limit = { dx0wny0 = yes dtp_g_candidate = yes }
+            
+            if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 110 } NOT = { has_country_flag = dtp_v_custom } } } if = { limit = { has_country_flag = dtp_b_member } set_country_flag = dtp_v_pick_$I$ }
+    else = { remove_country_flag = dtp_v_pick_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 111 } } } if = { limit = { is_ai = no } set_country_flag = dtp_v_pick_$I$ }
+    else = { remove_country_flag = dtp_v_pick_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 112 } } } if = { limit = { is_ai = yes } set_country_flag = dtp_v_pick_$I$ }
+    else = { remove_country_flag = dtp_v_pick_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 113 } } } if = { limit = { OR = { is_same_value = event_target:dtp_t is_in_federation_with = event_target:dtp_t } } set_country_flag = dtp_v_pick_$I$ }
+    else = { remove_country_flag = dtp_v_pick_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 114 } } } if = { limit = { is_subject = yes overlord = { is_same_value = event_target:dtp_t } } set_country_flag = dtp_v_pick_$I$ }
+    else = { remove_country_flag = dtp_v_pick_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 115 } } } if = { limit = { has_country_flag = dtp_v_pick_$I$ } remove_country_flag = dtp_v_pick_$I$ }
+    else = { set_country_flag = dtp_v_pick_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 116 } } } remove_country_flag = dtp_v_pick_$I$ }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 117 } } } if = { limit = { has_country_flag = dtp_v_pick_$I$ } set_country_flag = dtp_v_bank1_$I$ }
+    else = { remove_country_flag = dtp_v_bank1_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 118 } } } if = { limit = { has_country_flag = dtp_v_bank1_$I$ } set_country_flag = dtp_v_pick_$I$ }
+    else = { remove_country_flag = dtp_v_pick_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 119 } } } if = { limit = { has_country_flag = dtp_v_pick_$I$ } set_country_flag = dtp_v_bank2_$I$ }
+    else = { remove_country_flag = dtp_v_bank2_$I$ } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 120 } } } if = { limit = { has_country_flag = dtp_v_bank2_$I$ } set_country_flag = dtp_v_pick_$I$ }
+    else = { remove_country_flag = dtp_v_pick_$I$ } }
+            if = { limit = { has_country_flag = dtp_v_pick_$I$ } set_country_flag = dtp_b_member from = { change_variable = { which = dtp_v_count value = 1 } } }
+    else = { if = { limit = { has_country_flag = dtp_b_member } remove_country_flag = dtp_b_member } }
+            from = { change_variable = { which = dtp_b_at value = 1 } }
+            if = {
+                limit = { from = { check_variable = { which = dtp_b_at value > 0 } check_variable = { which = dtp_b_at value <= 10 } } }
+                if = { limit = { from = { check_variable = { which = dtp_b_at value = 1 } } } save_global_event_target_as = dtp_b_row_1 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 2 } } } save_global_event_target_as = dtp_b_row_2 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 3 } } } save_global_event_target_as = dtp_b_row_3 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 4 } } } save_global_event_target_as = dtp_b_row_4 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 5 } } } save_global_event_target_as = dtp_b_row_5 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 6 } } } save_global_event_target_as = dtp_b_row_6 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 7 } } } save_global_event_target_as = dtp_b_row_7 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 8 } } } save_global_event_target_as = dtp_b_row_8 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 9 } } } save_global_event_target_as = dtp_b_row_9 }
+            else_if = { limit = { from = { check_variable = { which = dtp_b_at value = 10 } } } save_global_event_target_as = dtp_b_row_10 }
+            }
+        }
+        else_if = { limit = { has_country_flag = dtp_b_member } remove_country_flag = dtp_b_member remove_country_flag = dtp_v_ai }
+    }
+    from = {
+        set_variable = { which = dtp_v_pool value = dtp_b_at }
+        change_variable = { which = dtp_v_pool value = dtp_b_skip }
+        set_variable = { which = dtp_b_first value = dtp_b_skip }
+        change_variable = { which = dtp_b_first value = 1 }
+        if = { limit = { check_variable = { which = dtp_v_pool value = 0 } } set_variable = { which = dtp_b_first value = 0 } }
+        set_variable = { which = dtp_b_last value = dtp_b_skip }
+        change_variable = { which = dtp_b_last value = 10 }
+        if = { limit = { check_variable = { which = dtp_b_at value < 10 } } set_variable = { which = dtp_b_last value = dtp_v_pool } }
+    }
+
+    from = { set_country_flag = dtp_v_custom set_country_flag = dtp_v_edit remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded remove_country_flag = dtp_b_changed }
+    if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 117 } } } from = { set_country_flag = dtp_v_saved set_country_flag = dtp_v_has1 set_variable = { which = dtp_v_bank value = 1 } } }
+    if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 118 } } } from = { set_country_flag = dtp_v_loaded set_variable = { which = dtp_v_bank value = 1 } } }
+    if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 119 } } } from = { set_country_flag = dtp_v_saved set_country_flag = dtp_v_has2 set_variable = { which = dtp_v_bank value = 2 } } }
+    if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 120 } } } from = { set_country_flag = dtp_v_loaded set_variable = { which = dtp_v_bank value = 2 } } }
+}
+
+dtp_v_toggle = {
+    optimize_memory
+    if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 131 } } exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_1 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 141 } } exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_1 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 132 } } exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_2 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 142 } } exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_2 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 133 } } exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_3 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 143 } } exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_3 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 134 } } exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_4 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 144 } } exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_4 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 135 } } exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_5 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 145 } } exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_5 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 136 } } exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_6 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 146 } } exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_6 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 137 } } exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_7 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 147 } } exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_7 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 138 } } exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_8 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 148 } } exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_8 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 139 } } exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_9 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 149 } } exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_9 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 140 } } exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { dx0wny0 = yes NOT = { has_country_flag = dtp_v_pick_$I$ } } } event_target:dtp_b_row_10 = { set_country_flag = dtp_v_pick_$I$ set_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded change_variable = { which = dtp_v_count value = 1 } } } }
+    else_if = { limit = { from = { check_variable = { which = dtp_u_cmd value = 150 } } exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { dx0wny0 = yes has_country_flag = dtp_v_pick_$I$ } } event_target:dtp_b_row_10 = { remove_country_flag = dtp_v_pick_$I$ remove_country_flag = dtp_b_member from = { remove_country_flag = dtp_v_saved remove_country_flag = dtp_v_loaded subtract_variable = { which = dtp_v_count value = 1 } } } }
+}
+
+dtp_v_fill = {
+    optimize_memory
+    if = { limit = { from = { check_variable = { which = dtp_pidx value = 1 } } } dtp_v_page = { I = 1 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 2 } } } dtp_v_page = { I = 2 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 3 } } } dtp_v_page = { I = 3 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 4 } } } dtp_v_page = { I = 4 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 5 } } } dtp_v_page = { I = 5 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 6 } } } dtp_v_page = { I = 6 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 7 } } } dtp_v_page = { I = 7 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 8 } } } dtp_v_page = { I = 8 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 9 } } } dtp_v_page = { I = 9 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 10 } } } dtp_v_page = { I = 10 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 11 } } } dtp_v_page = { I = 11 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 12 } } } dtp_v_page = { I = 12 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 13 } } } dtp_v_page = { I = 13 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 14 } } } dtp_v_page = { I = 14 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 15 } } } dtp_v_page = { I = 15 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 16 } } } dtp_v_page = { I = 16 } }
+}
+
+dtp_v_switch = {
+    optimize_memory
+    if = { limit = { from = { check_variable = { which = dtp_pidx value = 1 } } } dtp_v_toggle = { I = 1 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 2 } } } dtp_v_toggle = { I = 2 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 3 } } } dtp_v_toggle = { I = 3 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 4 } } } dtp_v_toggle = { I = 4 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 5 } } } dtp_v_toggle = { I = 5 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 6 } } } dtp_v_toggle = { I = 6 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 7 } } } dtp_v_toggle = { I = 7 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 8 } } } dtp_v_toggle = { I = 8 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 9 } } } dtp_v_toggle = { I = 9 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 10 } } } dtp_v_toggle = { I = 10 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 11 } } } dtp_v_toggle = { I = 11 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 12 } } } dtp_v_toggle = { I = 12 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 13 } } } dtp_v_toggle = { I = 13 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 14 } } } dtp_v_toggle = { I = 14 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 15 } } } dtp_v_toggle = { I = 15 } }
+    else_if = { limit = { from = { check_variable = { which = dtp_pidx value = 16 } } } dtp_v_toggle = { I = 16 } }
+}
+
+dtp_v_draw = {
+    optimize_memory
+    dtp_v_fill = yes
+    if = { limit = { from = { check_variable = { which = dtp_b_at value <= 0 } check_variable = { which = dtp_b_skip value > 0 } } } from = { set_variable = { which = dtp_b_skip value = 0 } } dtp_v_fill = yes }
+}
+
+dtp_v_reward_1 = {
+    optimize_memory
+    save_event_target_as = dtp_t dtp_res_do = { OP = add }
+}
+
+dtp_v_reward_2 = {
+    optimize_memory
+    save_event_target_as = dtp_t
+					if = {
+						limit = { from = { check_variable = { which = dtp_res value = 1 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_energy
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_energy days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_energy days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 2 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_minerals
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_minerals days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_minerals days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 3 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_food
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_food days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_food days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 4 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_alloys
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_alloys days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_alloys days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 5 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_consumer_goods
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_consumer_goods days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_consumer_goods days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 6 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_influence
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_influence days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_influence days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 7 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_unity
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_unity days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_unity days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 8 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_physics_research
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_physics_research days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_physics_research days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 9 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_society_research
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_society_research days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_society_research days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 10 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_engineering_research
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_engineering_research days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_engineering_research days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 11 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_exotic_gases
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_exotic_gases days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_exotic_gases days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 12 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_rare_crystals
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_rare_crystals days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_rare_crystals days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 13 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_volatile_motes
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_volatile_motes days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_volatile_motes days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 14 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_sr_dark_matter
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_sr_dark_matter days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_sr_dark_matter days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 15 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_sr_living_metal
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_sr_living_metal days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_sr_living_metal days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 16 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_sr_zro
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_sr_zro days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_sr_zro days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 17 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_nanites
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_nanites days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_nanites days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 18 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_minor_artifacts
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_minor_artifacts days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_minor_artifacts days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+					else_if = {
+						limit = { from = { check_variable = { which = dtp_res value = 19 } } }
+						event_target:dtp_t = {
+							remove_modifier = dtp_inc_astral_threads
+							set_variable = { which = dtp_amt value = from.dtp_amount }
+							set_variable = { which = dtp_ty value = from.dtp_years }
+							multiply_variable = { which = dtp_amt value = 1 }
+							if = {
+								limit = { check_variable = { which = dtp_ty value <= 0 } }
+								add_modifier = { modifier = dtp_inc_astral_threads days = -1 multiplier = dtp_amt }
+							}
+							else = { add_modifier = { modifier = dtp_inc_astral_threads days = 360 time_multiplier = dtp_ty multiplier = dtp_amt } }
+						}
+					}
+}
+
+dtp_v_reward_3 = {
+    optimize_memory
+    add_resource = { energy = 5000 minerals = 5000 alloys = 2000 influence = 300 unity = 1000 }
+}
+
+dtp_v_reward_4 = {
+    optimize_memory
+    every_owned_fleet = { repair_percentage = 1 repair_armor_percentage = 1 repair_shield_percentage = 1 }
+}
+
+dtp_v_reward_5 = {
+    optimize_memory
+    finish_all_researches = yes
+}
+
+dtp_v_reward_6 = {
+    optimize_memory
+    dx20wft = yes
+}

@@ -1,0 +1,451 @@
+dtp_c_view = {
+    optimize_memory
+    from = { has_country_flag = dtp_ed_open check_variable = { which = dtp_edtab value = 17 } }
+}
+
+dtp_c_open = {
+    optimize_memory
+    dtp_c_view = yes from = { NOT = { has_country_flag = dtp_c_wait } }
+}
+
+dtp_c_waiting = {
+    optimize_memory
+    from = { has_country_flag = dtp_c_wait } dtp_c_view = yes
+}
+
+dtp_c_actor = {
+    optimize_memory
+    dtp_c_view = yes from = { dwtiofn9 = yes has_country_flag = dtp_ok_tc } exists = event_target:dtp_ev
+}
+
+dtp_c_current = {
+    optimize_memory
+    dtp_c_actor = yes
+    OR = {
+        AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_tc_1 event_target:dtp_tc_1 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_tc_2 event_target:dtp_tc_2 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_tc_3 event_target:dtp_tc_3 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_tc_4 event_target:dtp_tc_4 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_tc_5 event_target:dtp_tc_5 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_tc_6 event_target:dtp_tc_6 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_tc_7 event_target:dtp_tc_7 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_tc_8 event_target:dtp_tc_8 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_tc_9 event_target:dtp_tc_9 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_tc_10 event_target:dtp_tc_10 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_tc_11 event_target:dtp_tc_11 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_tc_12 event_target:dtp_tc_12 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_tc_13 event_target:dtp_tc_13 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_tc_14 event_target:dtp_tc_14 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_tc_15 event_target:dtp_tc_15 = { is_same_value = event_target:dtp_ev } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_tc_16 event_target:dtp_tc_16 = { is_same_value = event_target:dtp_ev } }
+    }
+}
+
+dtp_c_ready = {
+    optimize_memory
+    dtp_c_waiting = yes dtp_c_actor = yes
+    from = { check_variable = { which = dtp_edcat value = dtp_c_cat } check_variable = { which = dtp_edpg value = dtp_c_page } }
+    OR = {
+        AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_tc_1 exists = event_target:dtp_c_owner_1 event_target:dtp_tc_1 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_1 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_tc_2 exists = event_target:dtp_c_owner_2 event_target:dtp_tc_2 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_2 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_tc_3 exists = event_target:dtp_c_owner_3 event_target:dtp_tc_3 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_3 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_tc_4 exists = event_target:dtp_c_owner_4 event_target:dtp_tc_4 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_4 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_tc_5 exists = event_target:dtp_c_owner_5 event_target:dtp_tc_5 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_5 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_tc_6 exists = event_target:dtp_c_owner_6 event_target:dtp_tc_6 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_6 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_tc_7 exists = event_target:dtp_c_owner_7 event_target:dtp_tc_7 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_7 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_tc_8 exists = event_target:dtp_c_owner_8 event_target:dtp_tc_8 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_8 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_tc_9 exists = event_target:dtp_c_owner_9 event_target:dtp_tc_9 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_9 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_tc_10 exists = event_target:dtp_c_owner_10 event_target:dtp_tc_10 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_10 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_tc_11 exists = event_target:dtp_c_owner_11 event_target:dtp_tc_11 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_11 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_tc_12 exists = event_target:dtp_c_owner_12 event_target:dtp_tc_12 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_12 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_tc_13 exists = event_target:dtp_c_owner_13 event_target:dtp_tc_13 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_13 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_tc_14 exists = event_target:dtp_c_owner_14 event_target:dtp_tc_14 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_14 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_tc_15 exists = event_target:dtp_c_owner_15 event_target:dtp_tc_15 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_15 } }
+        AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_tc_16 exists = event_target:dtp_c_owner_16 event_target:dtp_tc_16 = { is_same_value = event_target:dtp_ev is_same_value = event_target:dtp_c_owner_16 } }
+    }
+}
+
+dtp_c_archive = {
+    optimize_memory
+    host_has_dlc = "Grand Archive"
+}
+
+dtp_c_base = {
+    optimize_memory
+    always = yes
+}
+
+dtp_c_verify_1 = {
+    optimize_memory
+    OR = {
+        AND = { from = { check_variable = { which = dtp_c_id value = 4094 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_dragon_trophy } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4095 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_khans_throne } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4096 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_worm_scales } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4097 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_rubricator } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4098 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_galaxy } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4099 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_omnicodex } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4100 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_surveyor } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4101 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_galatron } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4102 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_ancient_sword } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4103 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_severed_head } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4104 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_odryskan_crystal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4105 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_the_rulerchip } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4106 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_voidspawn_myocardium } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4107 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_prethoryn_queen } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4108 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_unbidden_warlock } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4109 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_contingency_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4110 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_cetanas_heart } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4111 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_zro_crystal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4112 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_the_last_baol } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4113 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_the_defragmentor } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4114 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_reality_perforator } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4115 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_pox_sample } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4116 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_cryo_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4117 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_war_forge } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4118 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_vacuum_flower } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4119 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_toxic_god } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4120 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_wormhole_key_fragment_1 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4121 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_wormhole_key_fragment_2 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4122 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_wormhole_key_fragment_3 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4123 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_wormhole_key_fragment_4 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4124 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_wormhole_key } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4125 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_core_of_the_reckoning } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4126 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_ever_spinning_top } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4127 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_celestial_tear } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4128 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_plasmic_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4129 } } dzpeepvv = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_infinity_root } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4130 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_time_crystal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4131 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_daedalus_seal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4132 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_the_lost_patron } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4133 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_continuum } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4134 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_eternal_throne } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4135 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_weather_manipulator } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4136 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_the_tempest_invocator } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4137 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_pyroglyphic_codex } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4138 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_crystallized_singularity } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4139 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_cfl_trophy } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4140 } } dz7tdbvf = yes dtp_c_base = yes event_target:dtp_ev = { has_relic = r_tarnished_cfl_trophy } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4141 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_the_modularium } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4142 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_flowmetal_alloy } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4143 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_crystallinus_diffuser } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4144 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_everchanging_stone } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4145 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_pulsestone } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4146 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_gavel_of_the_tribunal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4147 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_entangled_relay } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4148 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_prototype_vir_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4149 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_propagandosphere } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4150 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_executus_compendium } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4151 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_the_pattern_maker } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4152 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_vaporous_mega_orchid } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4153 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_tiyanki_matriarch_nerve_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4154 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_preservation_chamber } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4155 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_celestial_resonator } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4156 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_celestial_chart_0 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4157 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_celestial_chart_1 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4158 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_celestial_chart_2 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4159 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_celestial_chart_3 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4160 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_celestial_chart_4 } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4161 } } dzo6elvs = yes dtp_c_archive = yes event_target:dtp_ev = { has_relic = r_mutated_voidworm_nest } }
+    }
+}
+
+dtp_c_verify_3 = {
+    optimize_memory
+    OR = {
+        AND = { from = { check_variable = { which = dtp_c_id value = 4162 } } dz5lae8x = yes dtp_c_base = yes }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4163 } } dzmcck8h = yes dtp_c_archive = yes }
+    }
+}
+
+dtp_c_verify_4 = {
+    optimize_memory
+    OR = {
+        AND = { from = { check_variable = { which = dtp_c_id value = 4164 } } dz5lae8x = yes dtp_c_base = yes }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4165 } } dzmcck8h = yes dtp_c_archive = yes }
+    }
+}
+
+dtp_c_verify_2 = {
+    optimize_memory
+    OR = {
+        AND = { from = { check_variable = { which = dtp_c_id value = 4167 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = adakkaria_propaganda_poster } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4168 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = alien_dining_set } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4169 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = alien_jewelry } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4170 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = alien_toy } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4171 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ammoniaphytus } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4172 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = amoeba_flagella_gland } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4173 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_bust } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4174 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_laser_pointer } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4175 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ballad_of_the_sable_knight } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4176 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = beauty_of_planet } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4177 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = black_hole_chromatic_anomaly } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4178 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = black_needle_ceremonial_sword } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4179 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = burnt_migratory_trees } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4180 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = cenotaph_display } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4181 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = cetana_love } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4182 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = claw_of_the_trickster } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4183 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = crimson_nimkips } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4184 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = crystal_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4185 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = crystallized_cutholoid_eye } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4186 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = cunning_flora_specimen } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4187 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = cutholoid_digestive_acids } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4188 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = data_on_infinity } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4189 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ethereal_dust } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4190 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = extradimensional_ceramic_pot } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4191 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fish_in_the_sea_sheet_music } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4192 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = galactic_megadrive } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4193 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = gamma_resistant_flora } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4194 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = geometric_water_currents } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4195 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = heart_of_the_pulsar } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4196 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = hot_ice } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4197 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = index_of_knowledge } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4198 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = inet_trade_manifesto } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4199 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = infinite_reboot_loop } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4200 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = invasive_exofungus } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4201 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = irassian_digital_atlas } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4202 } } dza4eb61 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = khamdai_magil_sha } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4203 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = last_copy_of_the_prince } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4204 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = last_mharin_kharin } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4205 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = living_snow_sculpture } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4206 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = localised_aurora_borealis } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4207 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = lunatic_broker_therapy_box } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4208 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = megacorpse_hyperguitar } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4209 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = memory_orbs } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4210 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = minamar_chandelier } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4211 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = miracle_cream } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4212 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = musings_on_infinity } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4213 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = mutated_fumongus } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4214 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = namarian_colonist_standard } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4215 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = namarian_sculpture } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4216 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = namarian_vessel_heraldry } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4217 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = oiled_fabric } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4218 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = organic_computer } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4219 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = organic_machine_interface_sculpture } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4220 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = path_to_progress } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4221 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = peerless_atomic_clock } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4222 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = perception_of_infinity } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4223 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = pet_collar } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4224 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = planetary_sculpture } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4225 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = programmable_puzzle_cube } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4226 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = rainaissance } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4227 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = repurposed_cleaning_drone } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4228 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = retarax_hunting_trophies } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4229 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = robe_of_the_golden_broker } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4230 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = scent_based_information_device } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4231 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = sembelami_alms_basket } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4232 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = sky_dragon } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4233 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = smeegibb_statue } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4234 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = sonic_reflective_prism } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4235 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = spaceborne_xeno_encyclopedia } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4236 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = spiraling_attraction } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4237 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = spirit_of_the_unshackled } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4238 } } dzqlhfq1 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = star_mall_map } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4239 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = the_final_sacrifice } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4240 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = the_mask_of_transformation } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4241 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = the_planet_orchestra } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4242 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = the_writer_sphere } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4243 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = tiyanki_radioactive_sac } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4244 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = tree_of_life_sample } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4245 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = tricorne_of_aussan } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4246 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = uranium_glassware } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4247 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = vault_of_polaris } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4248 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = veil_of_selene } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4249 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = voidworm_amniotics } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4250 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = vultaum_vr_video_game } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4251 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ytterite_kaleidoscopic_fascinator } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4252 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = yuht_audio_console } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4253 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = yuht_crystal_skull } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4254 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = lava_surfboard } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4255 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = infernal_burning_gem } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4256 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = caeli_core_conspiracy_specimen } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4257 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = steris_core_conspiracy_specimen } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4258 } } dzpbajc9 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = holy_symbol } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4262 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = advisor_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4263 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = alien_brain_scans } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4264 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = altar_to_the_elder_one } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4265 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = aluminium_plaque } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4266 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_kinetic_launcher } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4267 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_nuclear_armament } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4268 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_political_memoir } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4269 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_rift_sphere } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4270 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_satellite } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4271 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = black_needle_ledger } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4272 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = captain_ness_body } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4273 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = captain_ness_logbook } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4274 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = chambered_clay_pot } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4275 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = confessions_benefactors } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4276 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = datacore_of_sinople } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4277 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = dead_god_mantle } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4278 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = decayed_megathrusters } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4279 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = decayed_satellite } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4280 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = declaration_of_animosity } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4281 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = declaration_of_friendship } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4282 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = derelict_cybrex_warform } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4283 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = destroyed_mascot_of_colony } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4284 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = dna_archive } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4285 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = doomsday_scrolls } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4286 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = drone_ship_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4287 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = epic_of_zarqlan } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4288 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = exobiology_compendium } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4289 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fevorian_blueprints } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4290 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = figurehead_hyacinth } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4291 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = first_defiled_astronaut } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4292 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = flag_of_the_jaro_lyjo } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4293 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fossilized_endoskeletons } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4294 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fragment_of_reckoning } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4295 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fragmented_zroni_archive } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4296 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = golden_phonograph_record } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4297 } } dz1gg70v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = grunur_data_crystal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4298 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = head_of_the_beast } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4299 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = illanii_archives } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4300 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = inetian_model_manual } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4301 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = interdimensional_treaty } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4302 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = intergalactic_projectile } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4303 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = irassian_purge_order } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4304 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = kuurian_cybrex_blueprints } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4305 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = landeer_arm } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4306 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = larionessi_cloning_vat } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4307 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = last_fragment_fevor } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4308 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = last_general_badge } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4309 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = loopmail } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4310 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = manifesti_piece } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4311 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = medal_for_services_to_diplomacy } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4312 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = memorial_for_bubbles } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4313 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = memorial_to_homeworld } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4314 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = memories_of_elik } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4315 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = mercenary_story } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4316 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = missile_lone_defender } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4317 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = nanite_sludge } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4318 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = piece_of_invocator } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4319 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = pilgrimage_last_days } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4320 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = planet_pushing_thruster } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4321 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = planet_vaccine } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4322 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = primitive_mega_electromagnet } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4323 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = reparation_invoice } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4324 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = rudari_death_laser_prototype } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4325 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = saariah_guilt } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4326 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = scientific_treatise_of_telisa } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4327 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = secrets_black_crown } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4328 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = shallarian_data_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4329 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = shipyard_schematics } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4330 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = spaceborne_hunter_handbook } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4331 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = sullebaster_control_column } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4332 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = terraforming_machinery } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4333 } } dzik07dr = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = tiny_ancient_sarcophagus } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4334 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = torn_solar_sail } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4335 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = toxic_bio_engine } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4336 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = triggerless_gun } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4337 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = underworld_cantina_sign } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4338 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = unfinished_manifesto } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4339 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = voidworm_heart } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4340 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = vultaum_religious_pamphlet } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4341 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = wormhole_anchor } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4342 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ytterite_royal_scepter } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4343 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = zombie_probe } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4344 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = zroni_war_banners } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4345 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = infernal_stasispod } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4346 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = infernal_figurine } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4347 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = lost_makers_predecessor_components } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4348 } } dzzdkt0v = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = commemorative_statue } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4352 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = acidic_spores } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4353 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_nanites } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4354 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ancient_sensor } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4355 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = asteroid_fossils } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4356 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = carnivorous_megaflora } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4357 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = castaway_robot } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4358 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = centrifugal_container } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4359 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = coprolite } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4360 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = cosmic_diamond_fragment } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4361 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = crystal_nest_fragments } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4362 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = crystal_sphere_fragments } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4363 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = cult_pendant } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4364 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = curator_survey } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4365 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = cybrex_mining_column } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4366 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = dathnak_gas } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4367 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = desiccated_brain_slug } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4368 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = devolved_baol_drones } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4369 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = dimensional_endothelial_lining } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4370 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = electric_life } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4371 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = enormous_scrambled_albumen } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4372 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = extradimensional_fungus } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4373 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = first_league_crew_manifest } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4374 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = flooded_settlement_mound } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4375 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fossilized_megastomach } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4376 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fossilized_voidworm_tooth } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4377 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fossilized_vultaum_remains } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4378 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = fractured_planet } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4379 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = gargantua_megalus } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4380 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = genesis_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4381 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = genetic_code } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4382 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = giant_egg_shell } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4383 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = golem_contortionist_dna } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4384 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = hemterine_magnetic_figurehead } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4385 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = high_geode_of_the_molluscoids } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4386 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = hyper_mulch } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4387 } } dzyakc0e = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = hyperfertile_soil } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4388 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = impossible_object } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4389 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = irassian_bacterium_javoria } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4390 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = key_to_fertility } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4391 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = khalanka_crystallized_corpses } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4392 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = leviathan_scale } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4393 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = manna_fruit } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4394 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = massive_metatarsal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4395 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = memorial_stone } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4396 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = metallic_snow } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4397 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = mineralized_brain } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4398 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = mini_moon_dust } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4399 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = mining_transmitter } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4400 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = molten_slag } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4401 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = mutative_digestive_fluids } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4402 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = obsidian_obelisk_fragment } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4403 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = orinthi_teeth } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4404 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = osseus_construction_material } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4405 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = perfectly_faceted_carbon } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4406 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = perikan_tapico_jewel } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4407 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = planet_crystalose } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4408 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = planet_super_roots } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4409 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = psionic_entity_residue } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4410 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = radiated_remains } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4411 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = reactive_rock } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4412 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = resonant_diffusion_crystal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4413 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = rock_jellies } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4414 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = sniran_spikes } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4415 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = starmetal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4416 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = striated_sand } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4417 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = symbiotic_fruit } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4418 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = tarblac_shimmer } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4419 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = terraforming_case_study } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4420 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = terraforming_case_study_dry } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4421 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = terraforming_case_study_frozen } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4422 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = terraforming_records } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4423 } } dzgpjme6 = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = uddloran_pelts } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4424 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = verdingo_tendril_hook } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4425 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = vibrating_crystal } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4426 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = warning_monolith } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4427 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = wormhole_fur } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4428 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = ytterite_preserved_corpse } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4429 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = yuht_cryo_pod } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4430 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = zone_a_sedative } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4431 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = zulcor_wings } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4432 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = infernal_molten_core } }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4433 } } dz0dge5q = yes dtp_c_archive = yes event_target:dtp_ev = { has_specimen = black_crystal } }
+    }
+}
+
+dtp_c_verify_5 = {
+    optimize_memory
+    OR = {
+        AND = { from = { check_variable = { which = dtp_c_id value = 4259 } } dzucrpa9 = yes dtp_c_archive = yes }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4349 } } dzpt5pe9 = yes dtp_c_archive = yes }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4434 } } dzqqvk2p = yes dtp_c_archive = yes }
+    }
+}
+
+dtp_c_verify_6 = {
+    optimize_memory
+    OR = {
+        AND = { from = { check_variable = { which = dtp_c_id value = 4260 } } dzucrpa9 = yes dtp_c_archive = yes }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4350 } } dzpt5pe9 = yes dtp_c_archive = yes }
+        AND = { from = { check_variable = { which = dtp_c_id value = 4435 } } dzqqvk2p = yes dtp_c_archive = yes }
+    }
+}

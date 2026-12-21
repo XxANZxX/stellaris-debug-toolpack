@@ -1,0 +1,40 @@
+# DTP 12.4.3
+dtp_b_eligible = {
+    optimize_memory
+    OR = { dtp_v_eligible = yes AND = { dx0wny0 = yes from = { check_variable = { which = dtp_b_kind value >= 8 } NOT = { has_country_flag = dtp_v_custom } } } } dtp_g_candidate = yes
+}
+
+dtp_b_owner = {
+    optimize_memory
+    exists = event_target:dtp_b_reader from = { is_same_value = event_target:dtp_b_reader }
+}
+
+dtp_b_view = {
+    optimize_memory
+    from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 18 } } from = { has_country_flag = dtp_b_wait }
+}
+
+dtp_b_live = {
+    optimize_memory
+    dtp_b_view = yes dtp_b_owner = yes from = { NOT = { has_country_flag = dtp_v_edit } }
+}
+
+dtp_b_params = {
+    optimize_memory
+    from = { check_variable = { which = dtp_res value = dtp_u_r } check_variable = { which = dtp_amount value = dtp_u_n } check_variable = { which = dtp_years value = dtp_u_y } }
+}
+
+dtp_b_allowed = {
+    optimize_memory
+    OR = { dtp_g_allowed = yes  AND = { from = { check_variable = { which = dtp_b_kind value <= 2 } check_variable = { which = dtp_b_kind value >= 1 } } from = { dxcyym2 = { P = res } } } AND = { from = { check_variable = { which = dtp_b_kind value >= 3 } check_variable = { which = dtp_b_kind value <= 6 } } from = { dxcyym2 = { P = gm } } } }
+}
+
+dtp_b_same = {
+    optimize_memory
+    OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_tc_1 exists = event_target:dtp_rcp_1 event_target:dtp_tc_1 = { is_same_value = event_target:dtp_rcp_1 } } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_tc_2 exists = event_target:dtp_rcp_2 event_target:dtp_tc_2 = { is_same_value = event_target:dtp_rcp_2 } } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_tc_3 exists = event_target:dtp_rcp_3 event_target:dtp_tc_3 = { is_same_value = event_target:dtp_rcp_3 } } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_tc_4 exists = event_target:dtp_rcp_4 event_target:dtp_tc_4 = { is_same_value = event_target:dtp_rcp_4 } } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_tc_5 exists = event_target:dtp_rcp_5 event_target:dtp_tc_5 = { is_same_value = event_target:dtp_rcp_5 } } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_tc_6 exists = event_target:dtp_rcp_6 event_target:dtp_tc_6 = { is_same_value = event_target:dtp_rcp_6 } } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_tc_7 exists = event_target:dtp_rcp_7 event_target:dtp_tc_7 = { is_same_value = event_target:dtp_rcp_7 } } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_tc_8 exists = event_target:dtp_rcp_8 event_target:dtp_tc_8 = { is_same_value = event_target:dtp_rcp_8 } } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_tc_9 exists = event_target:dtp_rcp_9 event_target:dtp_tc_9 = { is_same_value = event_target:dtp_rcp_9 } } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_tc_10 exists = event_target:dtp_rcp_10 event_target:dtp_tc_10 = { is_same_value = event_target:dtp_rcp_10 } } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_tc_11 exists = event_target:dtp_rcp_11 event_target:dtp_tc_11 = { is_same_value = event_target:dtp_rcp_11 } } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_tc_12 exists = event_target:dtp_rcp_12 event_target:dtp_tc_12 = { is_same_value = event_target:dtp_rcp_12 } } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_tc_13 exists = event_target:dtp_rcp_13 event_target:dtp_tc_13 = { is_same_value = event_target:dtp_rcp_13 } } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_tc_14 exists = event_target:dtp_rcp_14 event_target:dtp_tc_14 = { is_same_value = event_target:dtp_rcp_14 } } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_tc_15 exists = event_target:dtp_rcp_15 event_target:dtp_tc_15 = { is_same_value = event_target:dtp_rcp_15 } } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_tc_16 exists = event_target:dtp_rcp_16 event_target:dtp_tc_16 = { is_same_value = event_target:dtp_rcp_16 } } }
+}
+
+dtp_b_selected = {
+    optimize_memory
+    OR = { AND = { from = { check_variable = { which = dtp_pidx value = 1 } } exists = event_target:dtp_tc_1 } AND = { from = { check_variable = { which = dtp_pidx value = 2 } } exists = event_target:dtp_tc_2 } AND = { from = { check_variable = { which = dtp_pidx value = 3 } } exists = event_target:dtp_tc_3 } AND = { from = { check_variable = { which = dtp_pidx value = 4 } } exists = event_target:dtp_tc_4 } AND = { from = { check_variable = { which = dtp_pidx value = 5 } } exists = event_target:dtp_tc_5 } AND = { from = { check_variable = { which = dtp_pidx value = 6 } } exists = event_target:dtp_tc_6 } AND = { from = { check_variable = { which = dtp_pidx value = 7 } } exists = event_target:dtp_tc_7 } AND = { from = { check_variable = { which = dtp_pidx value = 8 } } exists = event_target:dtp_tc_8 } AND = { from = { check_variable = { which = dtp_pidx value = 9 } } exists = event_target:dtp_tc_9 } AND = { from = { check_variable = { which = dtp_pidx value = 10 } } exists = event_target:dtp_tc_10 } AND = { from = { check_variable = { which = dtp_pidx value = 11 } } exists = event_target:dtp_tc_11 } AND = { from = { check_variable = { which = dtp_pidx value = 12 } } exists = event_target:dtp_tc_12 } AND = { from = { check_variable = { which = dtp_pidx value = 13 } } exists = event_target:dtp_tc_13 } AND = { from = { check_variable = { which = dtp_pidx value = 14 } } exists = event_target:dtp_tc_14 } AND = { from = { check_variable = { which = dtp_pidx value = 15 } } exists = event_target:dtp_tc_15 } AND = { from = { check_variable = { which = dtp_pidx value = 16 } } exists = event_target:dtp_tc_16 } }
+}

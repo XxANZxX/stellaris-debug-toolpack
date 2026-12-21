@@ -1,0 +1,192 @@
+# DTP 12.4.0 • panel actions
+dtp_o_close = {
+    potential = { from = { has_country_flag = dtp_open } }
+    allow = { always = yes }
+    effect = {
+        hidden_effect = {
+            dtp_disarm = yes
+            from = {
+                remove_country_flag = dtp_q_open
+                remove_country_flag = dtp_open
+                dtp_vsync = yes
+            }
+        }
+    }
+}
+dtp_o_empire = {
+	potential = { from = { has_country_flag = dtp_open } }
+	allow = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = {
+			from = {
+				set_variable = {
+					which = dtp_act
+					value = 296
+				}
+				dyth6y12 = yes
+				country_event = {
+					id = dtp.29999
+				}
+			}
+		}
+	}
+}
+dtp_o_world = {
+	potential = { from = { has_country_flag = dtp_open } }
+	allow = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = {
+			from = {
+				set_variable = {
+					which = dtp_act
+					value = 255
+				}
+				dyth6y12 = yes
+				country_event = {
+					id = dtp.29999
+				}
+			}
+		}
+	}
+}
+dtp_o_fleet = {
+	potential = { from = { has_country_flag = dtp_open } }
+	allow = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = {
+			from = {
+				set_variable = {
+					which = dtp_act
+					value = 268
+				}
+				dyth6y12 = yes
+				country_event = {
+					id = dtp.29999
+				}
+			}
+		}
+	}
+}
+dtp_o_leader = {
+	potential = { from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 15 } } }
+	allow = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = {
+			from = {
+				set_variable = { which = dtp_edtab value = 11 }
+                set_variable = { which = dtp_edcat value = 1 }
+                set_variable = { which = dtp_edpg value = 1 }
+                set_variable = {
+					which = dtp_act
+					value = 296
+				}
+				dyth6y12 = yes
+				country_event = {
+					id = dtp.29999
+				}
+			}
+		}
+	}
+}
+dtp_o_tech = {
+	potential = { from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 15 } } }
+	allow = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = {
+			from = {
+				set_variable = {
+					which = dtp_act
+					value = 371
+				}
+				dyth6y12 = yes
+				country_event = {
+					id = dtp.29999
+				}
+			}
+		}
+	}
+}
+
+dtp_o_hide = {
+    potential = { dtp_q_visible = yes from = { NOT = { has_country_flag = dtp_poi_off } } }
+    allow = { always = yes }
+    effect = {
+        hidden_effect = {
+            if = {
+                limit = { dtp_q_visible = yes }
+                from = {
+                    set_country_flag = dtp_poi_off
+                    dxi5lic = yes
+                }
+            }
+        }
+    }
+}
+
+dtp_o_show = {
+    potential = { dtp_q_visible = yes from = { has_country_flag = dtp_poi_off } }
+    allow = { always = yes }
+    effect = {
+        hidden_effect = {
+            if = {
+                limit = { dtp_q_visible = yes }
+                from = {
+                    remove_country_flag = dtp_poi_off
+                    if = {
+                        limit = {
+                            OR = {
+                                has_global_flag = dtp_q_dirty
+                                AND = {
+                                    check_variable = { which = dtp_mcount value > 0 }
+                                    NOT = { exists = event_target:dtp_ml_1 }
+                                }
+                            }
+                        }
+                        dtp_q_sync = yes
+                    }
+                    else = { dxi5lic = yes }
+                }
+            }
+        }
+    }
+}
+
+dtp_o_list = {
+    potential = { from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 15 } } }
+    allow = { from = { dtp_q_access = yes } }
+    effect = { hidden_effect = { dtp_q_send = { C = 4 } } }
+}
+
+dtp_o_relics = {
+	potential = { from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 15 } } }
+	allow = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = {
+			from = {
+				set_variable = { which = dtp_edtab value = 17 }
+                set_variable = { which = dtp_edcat value = 1 }
+                set_variable = { which = dtp_edpg value = 1 }
+                set_variable = {
+					which = dtp_act
+					value = 296
+				}
+				dyth6y12 = yes
+				country_event = {
+					id = dtp.29999
+				}
+			}
+		}
+	}
+}

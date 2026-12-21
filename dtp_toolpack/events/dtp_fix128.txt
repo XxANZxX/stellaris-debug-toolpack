@@ -1,0 +1,23 @@
+# Debug Toolpack 12.8.0 | one-time repairs for games saved with 12.6-12.7
+namespace = dtpfix
+event = {
+	id = dtpfix.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			NOT = { has_global_flag = dtp_fix128 }
+			any_country = { has_country_flag = dtp_pick_on }
+		}
+	}
+	immediate = {
+		dtp_fix128_marks = yes
+		# the removed "Map tool": its service ships go away
+		every_country = {
+			limit = { has_country_flag = dtp_pick_on }
+			remove_country_flag = dtp_pick_on
+			remove_country_flag = dtp_pick_busy
+			every_owned_fleet = { limit = { has_fleet_flag = dtp_pick_tool } destroy_fleet = this }
+		}
+	}
+}

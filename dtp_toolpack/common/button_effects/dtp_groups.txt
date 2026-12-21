@@ -1,0 +1,1260 @@
+# Debug Toolpack 12.5.0
+dtp_v_oldtitle = {
+    potential = { dtp_b_view = yes from = { NOT = { has_country_flag = dtp_v_edit } } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_open = {
+    potential = { dtp_b_live = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes  } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 110 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_title = {
+    potential = { dtp_v_editor = yes }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_count = {
+    potential = { dtp_v_editor = yes }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_people = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes  } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 111 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_ai = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes  } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 112 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_fed = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes exists = event_target:dtp_b_a event_target:dtp_b_a = { has_federation = yes } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 113 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_subs = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes exists = event_target:dtp_b_a } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 114 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_invert = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes  } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 115 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_clear = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes  } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 116 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_save1 = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes from = { check_variable = { which = dtp_v_count value > 0 } } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 117 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_load1 = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes from = { has_country_flag = dtp_v_has1 } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 118 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_save2 = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes from = { check_variable = { which = dtp_v_count value > 0 } } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 119 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_load2 = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes from = { has_country_flag = dtp_v_has2 } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 120 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_back1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 131 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 141 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 exists = event_target:dtp_b_a event_target:dtp_b_row_1 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b1 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_1 exists = event_target:dtp_b_b event_target:dtp_b_row_1 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 132 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 142 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 exists = event_target:dtp_b_a event_target:dtp_b_row_2 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b2 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_2 exists = event_target:dtp_b_b event_target:dtp_b_row_2 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 133 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 143 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 exists = event_target:dtp_b_a event_target:dtp_b_row_3 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b3 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_3 exists = event_target:dtp_b_b event_target:dtp_b_row_3 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 134 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 144 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 exists = event_target:dtp_b_a event_target:dtp_b_row_4 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b4 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_4 exists = event_target:dtp_b_b event_target:dtp_b_row_4 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 135 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 145 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 exists = event_target:dtp_b_a event_target:dtp_b_row_5 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b5 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_5 exists = event_target:dtp_b_b event_target:dtp_b_row_5 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 136 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 146 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 exists = event_target:dtp_b_a event_target:dtp_b_row_6 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b6 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_6 exists = event_target:dtp_b_b event_target:dtp_b_row_6 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 137 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 147 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 exists = event_target:dtp_b_a event_target:dtp_b_row_7 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b7 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_7 exists = event_target:dtp_b_b event_target:dtp_b_row_7 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 138 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 148 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 exists = event_target:dtp_b_a event_target:dtp_b_row_8 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b8 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_8 exists = event_target:dtp_b_b event_target:dtp_b_row_8 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 139 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 149 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 exists = event_target:dtp_b_a event_target:dtp_b_row_9 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b9 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_9 exists = event_target:dtp_b_b event_target:dtp_b_row_9 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_back10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_plus10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { NOT = { has_country_flag = dtp_b_member } } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 140 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_minus10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { has_country_flag = dtp_b_member } }
+    allow = { dtp_b_allowed = yes dtp_v_seat = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 150 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_human10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { is_ai = no } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_cpu10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { is_ai = yes } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_you10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { is_same_value = from } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_a10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 exists = event_target:dtp_b_a event_target:dtp_b_row_10 = { is_same_value = event_target:dtp_b_a } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_b10 = {
+    potential = { dtp_v_editor = yes exists = event_target:dtp_b_row_10 exists = event_target:dtp_b_b event_target:dtp_b_row_10 = { is_same_value = event_target:dtp_b_b } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_prev = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes from = { check_variable = { which = dtp_b_skip value > 0 } } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 121 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_next = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes from = { check_variable = { which = dtp_b_at value > 10 } } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 122 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_reload = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes  } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 123 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_review = {
+    potential = { dtp_v_editor = yes }
+    allow = { custom_tooltip = { fail_text = dtp_v_locked dtp_b_allowed = yes dtp_v_seat = yes from = { check_variable = { which = dtp_v_count value > 0 } } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 124 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_tip = {
+    potential = { dtp_v_editor = yes from = { NOT = { has_country_flag = dtp_v_saved } NOT = { has_country_flag = dtp_v_loaded } } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_saved = {
+    potential = { dtp_v_editor = yes from = { has_country_flag = dtp_v_saved } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_loaded = {
+    potential = { dtp_v_editor = yes from = { has_country_flag = dtp_v_loaded } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot1 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_1 event_target:dtp_b_row_1 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot2 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_2 event_target:dtp_b_row_2 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot3 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_3 event_target:dtp_b_row_3 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot4 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_4 event_target:dtp_b_row_4 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot5 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_5 event_target:dtp_b_row_5 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot6 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_6 event_target:dtp_b_row_6 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot7 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_7 event_target:dtp_b_row_7 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot8 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_8 event_target:dtp_b_row_8 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot9 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_9 event_target:dtp_b_row_9 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_bot10 = {
+    potential = { dtp_b_live = yes exists = event_target:dtp_b_row_10 event_target:dtp_b_row_10 = { has_country_flag = dtp_v_ai } }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_u_ok120 = {
+	potential = {
+		from = {
+			has_country_flag = dtp_open
+			check_variable = { which = dtp_last_ok value = 1 }
+			check_variable = { which = dtp_last_code value = 120 }
+		}
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_1 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log1_actor
+		event_target:dtp_log1_actor = { check_variable = { which = dtp_logcode_1 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_2 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log2_actor
+		event_target:dtp_log2_actor = { check_variable = { which = dtp_logcode_2 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_3 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log3_actor
+		event_target:dtp_log3_actor = { check_variable = { which = dtp_logcode_3 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_4 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log4_actor
+		event_target:dtp_log4_actor = { check_variable = { which = dtp_logcode_4 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_5 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log5_actor
+		event_target:dtp_log5_actor = { check_variable = { which = dtp_logcode_5 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_6 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log6_actor
+		event_target:dtp_log6_actor = { check_variable = { which = dtp_logcode_6 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_7 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log7_actor
+		event_target:dtp_log7_actor = { check_variable = { which = dtp_logcode_7 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row120_8 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log8_actor
+		event_target:dtp_log8_actor = { check_variable = { which = dtp_logcode_8 value = 120 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_ok121 = {
+	potential = {
+		from = {
+			has_country_flag = dtp_open
+			check_variable = { which = dtp_last_ok value = 1 }
+			check_variable = { which = dtp_last_code value = 121 }
+		}
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_1 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log1_actor
+		event_target:dtp_log1_actor = { check_variable = { which = dtp_logcode_1 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_2 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log2_actor
+		event_target:dtp_log2_actor = { check_variable = { which = dtp_logcode_2 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_3 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log3_actor
+		event_target:dtp_log3_actor = { check_variable = { which = dtp_logcode_3 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_4 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log4_actor
+		event_target:dtp_log4_actor = { check_variable = { which = dtp_logcode_4 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_5 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log5_actor
+		event_target:dtp_log5_actor = { check_variable = { which = dtp_logcode_5 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_6 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log6_actor
+		event_target:dtp_log6_actor = { check_variable = { which = dtp_logcode_6 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_7 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log7_actor
+		event_target:dtp_log7_actor = { check_variable = { which = dtp_logcode_7 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row121_8 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log8_actor
+		event_target:dtp_log8_actor = { check_variable = { which = dtp_logcode_8 value = 121 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_ok122 = {
+	potential = {
+		from = {
+			has_country_flag = dtp_open
+			check_variable = { which = dtp_last_ok value = 1 }
+			check_variable = { which = dtp_last_code value = 122 }
+		}
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_1 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log1_actor
+		event_target:dtp_log1_actor = { check_variable = { which = dtp_logcode_1 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_2 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log2_actor
+		event_target:dtp_log2_actor = { check_variable = { which = dtp_logcode_2 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_3 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log3_actor
+		event_target:dtp_log3_actor = { check_variable = { which = dtp_logcode_3 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_4 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log4_actor
+		event_target:dtp_log4_actor = { check_variable = { which = dtp_logcode_4 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_5 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log5_actor
+		event_target:dtp_log5_actor = { check_variable = { which = dtp_logcode_5 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_6 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log6_actor
+		event_target:dtp_log6_actor = { check_variable = { which = dtp_logcode_6 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_7 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log7_actor
+		event_target:dtp_log7_actor = { check_variable = { which = dtp_logcode_7 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row122_8 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log8_actor
+		event_target:dtp_log8_actor = { check_variable = { which = dtp_logcode_8 value = 122 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_ok123 = {
+	potential = {
+		from = {
+			has_country_flag = dtp_open
+			check_variable = { which = dtp_last_ok value = 1 }
+			check_variable = { which = dtp_last_code value = 123 }
+		}
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_1 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log1_actor
+		event_target:dtp_log1_actor = { check_variable = { which = dtp_logcode_1 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_2 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log2_actor
+		event_target:dtp_log2_actor = { check_variable = { which = dtp_logcode_2 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_3 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log3_actor
+		event_target:dtp_log3_actor = { check_variable = { which = dtp_logcode_3 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_4 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log4_actor
+		event_target:dtp_log4_actor = { check_variable = { which = dtp_logcode_4 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_5 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log5_actor
+		event_target:dtp_log5_actor = { check_variable = { which = dtp_logcode_5 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_6 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log6_actor
+		event_target:dtp_log6_actor = { check_variable = { which = dtp_logcode_6 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_7 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log7_actor
+		event_target:dtp_log7_actor = { check_variable = { which = dtp_logcode_7 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row123_8 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log8_actor
+		event_target:dtp_log8_actor = { check_variable = { which = dtp_logcode_8 value = 123 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_ok124 = {
+	potential = {
+		from = {
+			has_country_flag = dtp_open
+			check_variable = { which = dtp_last_ok value = 1 }
+			check_variable = { which = dtp_last_code value = 124 }
+		}
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_1 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log1_actor
+		event_target:dtp_log1_actor = { check_variable = { which = dtp_logcode_1 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_2 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log2_actor
+		event_target:dtp_log2_actor = { check_variable = { which = dtp_logcode_2 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_3 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log3_actor
+		event_target:dtp_log3_actor = { check_variable = { which = dtp_logcode_3 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_4 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log4_actor
+		event_target:dtp_log4_actor = { check_variable = { which = dtp_logcode_4 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_5 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log5_actor
+		event_target:dtp_log5_actor = { check_variable = { which = dtp_logcode_5 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_6 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log6_actor
+		event_target:dtp_log6_actor = { check_variable = { which = dtp_logcode_6 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_7 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log7_actor
+		event_target:dtp_log7_actor = { check_variable = { which = dtp_logcode_7 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row124_8 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log8_actor
+		event_target:dtp_log8_actor = { check_variable = { which = dtp_logcode_8 value = 124 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_ok125 = {
+	potential = {
+		from = {
+			has_country_flag = dtp_open
+			check_variable = { which = dtp_last_ok value = 1 }
+			check_variable = { which = dtp_last_code value = 125 }
+		}
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_1 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log1_actor
+		event_target:dtp_log1_actor = { check_variable = { which = dtp_logcode_1 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_2 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log2_actor
+		event_target:dtp_log2_actor = { check_variable = { which = dtp_logcode_2 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_3 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log3_actor
+		event_target:dtp_log3_actor = { check_variable = { which = dtp_logcode_3 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_4 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log4_actor
+		event_target:dtp_log4_actor = { check_variable = { which = dtp_logcode_4 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_5 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log5_actor
+		event_target:dtp_log5_actor = { check_variable = { which = dtp_logcode_5 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_6 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log6_actor
+		event_target:dtp_log6_actor = { check_variable = { which = dtp_logcode_6 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_7 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log7_actor
+		event_target:dtp_log7_actor = { check_variable = { which = dtp_logcode_7 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_u_row125_8 = {
+	potential = {
+		from = { has_country_flag = dtp_open check_variable = { which = dtp_tab value = 12 } }
+		exists = event_target:dtp_log8_actor
+		event_target:dtp_log8_actor = { check_variable = { which = dtp_logcode_8 value = 125 } }
+	}
+	allow = { always = yes }
+	effect = {  }
+}
+
+dtp_v_link = {
+    potential = { dtp_v_pair = yes NOT = { dtp_v_linked = yes } NOT = { AND = { dtp_v_match = yes from = { has_country_flag = dtp_v_link } } } }
+    allow = { from = { dxcyym2 = { P = planet } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 151 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_go_link = {
+    potential = { dtp_v_pair = yes NOT = { dtp_v_linked = yes } dtp_v_match = yes from = { has_country_flag = dtp_v_link } }
+    allow = { from = { dxcyym2 = { P = planet } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 153 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_cut = {
+    potential = { dtp_v_pair = yes dtp_v_linked = yes NOT = { AND = { dtp_v_match = yes from = { has_country_flag = dtp_v_cut } } } }
+    allow = { from = { dxcyym2 = { P = planet } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 152 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_go_cut = {
+    potential = { dtp_v_pair = yes dtp_v_linked = yes dtp_v_match = yes from = { has_country_flag = dtp_v_cut } }
+    allow = { from = { dxcyym2 = { P = planet } } }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 154 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_pair_title = {
+    potential = { dtp_v_pair = yes }
+    allow = { always = yes }
+    effect = {  }
+}
+
+dtp_v_lane_cancel = {
+    potential = { dtp_v_pair = yes OR = { AND = { dtp_v_match = yes from = { has_country_flag = dtp_v_link } NOT = { dtp_v_linked = yes } } AND = { dtp_v_match = yes from = { has_country_flag = dtp_v_cut } dtp_v_linked = yes } } }
+    allow = { always = yes }
+    effect = { hidden_effect = { from = { set_variable = { which = dtp_u_cmd value = 155 } country_event = { id = dtpu.1 } } } }
+}
+
+dtp_v_lane_tip = {
+    potential = { dtp_v_pair = yes NOT = { OR = { AND = { dtp_v_match = yes from = { has_country_flag = dtp_v_link } NOT = { dtp_v_linked = yes } } AND = { dtp_v_match = yes from = { has_country_flag = dtp_v_cut } dtp_v_linked = yes } } } }
+    allow = { always = yes }
+    effect = {  }
+}
