@@ -11,7 +11,7 @@
 import os, re, glob
 import eddata as E
 
-_NUM = re.compile(r"^-?\d+(?:\.\d+)?$")
+_NUM = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
 
 class Game:
     def __init__(self, vc, vloc=None):

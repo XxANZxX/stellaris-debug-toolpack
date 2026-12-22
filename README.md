@@ -8,6 +8,12 @@ DTP was built to make life easier for **game masters** running multiplayer Stell
 - Languages: **English, Russian, Simplified Chinese**
 - Current version: see `dtp_toolpack/descriptor.mod`
 
+| Mod in this repository | Version | Steam Workshop |
+|---|---|---|
+| **Debug Toolpack (DTP)** | 12.10.1 | [3824814333](https://steamcommunity.com/sharedfiles/filedetails/?id=3824814333) |
+| **UI Overhaul Dynamic patch** | 12.10.1 | [3825575176](https://steamcommunity.com/sharedfiles/filedetails/?id=3825575176) |
+| **Ethics and Civics Classic patch** | 1.2.0 | [3861148420](https://steamcommunity.com/sharedfiles/filedetails/?id=3861148420) |
+
 ## Installation
 
 1. Download this repository (Code → Download ZIP) and unpack it.
@@ -19,14 +25,42 @@ When updating, delete the old `dtp_toolpack` folder first, so no stale files rem
 
 **UI Overhaul Dynamic users:** also copy `dtp_toolpack_uiod` and `dtp_toolpack_uiod.mod`, and enable the patch *together with* the base mod, loaded after UIOD and DTP. Update the patch together with the base mod — without the current patch the editors do not appear under UIOD.
 
+**Ethics and Civics Classic users:** also copy `dtp_toolpack_ecc` and `dtp_toolpack_ecc.mod`. The patch needs both DTP and the [original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1100284147), which is not included here.
+
+Load order with everything enabled: Ethics and Civics Classic → UI Overhaul Dynamic → DTP → DTP patch for UI Overhaul Dynamic → DTP patch for Ethics and Civics Classic. In multiplayer everyone needs the same mods in the same order.
+
 ## Repository layout
 
 | Folder | What it is |
 |---|---|
 | `dtp_toolpack/` | The mod itself — only the files the game loads (`common`, `events`, `gfx`, `interface`, `localisation`, `descriptor.mod`, `thumbnail.png`). |
 | `dtp_toolpack_uiod/` | Patch for UI Overhaul Dynamic. |
+| `dtp_toolpack_ecc/` | Patch for Ethics and Civics Classic. |
 | `tools/` | Generator, build passes, validators and offline tests. Not needed to play. |
 | `docs/` | Full user manual in Russian (`MANUAL_ru.md`) and notes on the UIOD patch. |
+
+## Hyperlanes panel (12.10)
+
+Next to the quick marks (**Alt+K**). Mark systems in the list, then:
+
+| Row | Actions |
+|---|---|
+| Between the marked | link every two marked systems (2–10 marks) or remove the lanes between them (2–20) |
+| Center | add or remove lanes between the top system of the list and all marked ones (1–19) |
+| Each marked system | one lane to a nearby system, or remove all its lanes (1–20) |
+
+**Undo the last change** puts the lanes back as they were. There is one undo per game, shared by all admins. The panel needs the same "Planets" right as the marks.
+
+## Descriptions of everything (12.9)
+
+- Tooltips of civics, traits, policies, armies, zones, modifiers, anomalies, resolutions and quick grants show what each thing gives: the description, bonuses, penalties and special effects in the game's own words.
+- 12.9.3 repaired the header of the Fleets tab.
+
+## Ethics and Civics Classic patch (1.2.0)
+
+The civics, ethics, authorities and other content of Ethics and Civics Classic appear in the usual sections of the DTP editor, after the game's own, with tooltips in English, Russian and Chinese. If a government needs a certain ethic, the patch sets it first, and shows NOT DONE if the game still refuses.
+
+The patch ships its own `interface/dtp_editor_windows.gui`, so rebuild it with `tools/make_ecc_patch.py` whenever that file of DTP changes.
 
 ## Quick grants, calculator, active bonuses (12.1–12.8.8)
 
@@ -36,7 +70,7 @@ When updating, delete the old `dtp_toolpack` folder first, so no stale files rem
 - **Targets A and B**, group selection of recipients, **Planets A** and **Fleets A** lists to pick a world or fleet of empire A straight from the toolpack.
 - **Relics and exhibits** tab, reworked leaders, technologies, traditions and edicts, more diplomacy and federation tools, game-master access rights and confirmations.
 - **System marks:** red labels on the galaxy map are visible again (12.8.0); the experimental map pointer ("Map tool", 12.6) was removed.
-- Standard and Compact window sizes; the UIOD patch is updated with every release.
+- This repository holds the Standard window size (1280×900 and up); the UIOD patch is updated with every release.
 
 ## Stellaris 4.6, Ideology and absolute ethics (12.0)
 
@@ -237,11 +271,13 @@ python3 tools/gen3.py <out_dir> <stellaris>/interface <stellaris>/common <stella
 python3 tools/validate2.py <out_dir> <script-docs-dir> <stellaris>/interface <stellaris>/common <stellaris>/localisation
 ```
 
-Since 12.2 releases are built by passes applied to the previous build (`tools/quick_marks.py` … `tools/fix1288.py`); a full regeneration from scratch does not complete at the moment. The offline tests run against `dtp_toolpack/` by default:
+Since 12.2 releases are built by passes applied to the previous build (`tools/quick_marks.py` … `tools/fix1210.py`); a full regeneration from scratch does not complete at the moment. The offline tests run against `dtp_toolpack/` by default:
 
 ```
-for t in tools/test_*.py; do python3 "$t" || break; done
+for t in tools/test_*.py; do [ "$t" = tools/test_ecc.py ] || python3 "$t" || break; done
 ```
+
+`tools/test_ecc.py` checks the Ethics and Civics Classic patch and needs the `common` folders of the game and of that mod: `python3 tools/test_ecc.py <game common> <mod common>`.
 
 English texts come from `tools/i18n/en_map.json`, Chinese from `tools/i18n/zh_map.json` (the editor's texts are written in both languages in `tools/editor3.py`).
 The editors are built by `tools/editor3.py` and `tools/planet3.py` (run from `gen3.py`) from the game data read by `tools/eddata.py` and `tools/pedata.py`. Button keys are shortened to hashes when the files are written, so the GUI files are smaller; button effects, scripted effects and triggers are split into parts of a few hundred KB.

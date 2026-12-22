@@ -82,7 +82,7 @@ for lang in (M/'localisation').iterdir():
         assert re.findall('£(\\w+)£',labels[key])==['energy','minerals','alloys','influence','unity']
     for key,res in repeat.items():
         assert re.findall('£(\\w+)£',labels[key])==[res],(key,lang)
-    assert '£nanites£' in labels['dq1hx9of'] and '12.8.8' in labels['dqoi186k']
+    assert '£nanites£' in labels['dq1hx9of'] and '12.10.1' in labels['dqoi186k']
 print('OK — 102 repeat actions, 19 resources, ten localisation folders')
 for text,code,n in [(rd(I/'dtp_editor_windows.gui'),'ed',17),(rd(I/'dtp_planet_windows.gui'),'pe',14)]:
     geometry(text)
